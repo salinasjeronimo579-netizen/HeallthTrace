@@ -1,6 +1,8 @@
-package com.healthTrace;
+package com.healthtrace;
 
 import org.springframework.boot.SpringApplication;
+
+import com.healthtrace.BackendApplication;
 
 public class TestBackendApplication {
 
