@@ -188,7 +188,7 @@ Nunca se escriben secretos en `application.yaml`, en el código ni en los logs. 
 - **Escribe el código y explica** las decisiones importantes de Java y Spring: el desarrollador está aprendiendo Java para un contrato de aprendizaje, así que cada paso nuevo debe dejar claro el porqué.
 - **No inventa:** si algo no está definido aquí ni en Notion, pregunta y se decide entre los dos. Después se documenta.
 - **No instala** librerías nuevas sin preguntar.
-- **No hace commit ni push** si no se le pide. Cuando se le pide, trabaja en una subrama `feature/<nombre>` y escribe el mensaje **sin co-autor** (ver sección 8).
+- **Hace commit** en la subrama `feature/<nombre>` cada vez que termina algo importante, sin esperar a que se lo pidan, y escribe el mensaje **sin co-autor** (ver sección 8). **Pregunta antes** de fusionar en otra rama (`develop`, `master`) y antes de hacer push.
 - Respeta la estructura de módulos, las capas y las convenciones de este README.
 - Si cambia una convención o un dato del diseño, actualiza este README, la página de Notion afectada y, si aplica, los diagramas de `../Docs/`.
 - Comunicación en español.
