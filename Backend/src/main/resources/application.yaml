@@ -3,6 +3,10 @@ spring:
     name: Backend
   config:
     import: optional:file:.env[.properties]
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: validate # Flyway crea el esquema; Hibernate solo comprueba que las entidades coincidan con las tablas
