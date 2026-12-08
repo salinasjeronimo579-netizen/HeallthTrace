@@ -87,18 +87,16 @@ Backend/src/
 └── test/java/com/healthtrace/   pruebas organizadas por módulo
 ```
 
-Dentro de cada módulo los archivos van **sueltos** (la capa se ve en el sufijo) y solo los DTO tienen subcarpeta:
+Dentro de cada módulo cada capa tiene su subcarpeta (`auth` no tiene `entity/` ni `repository/` porque no tiene tablas):
 
 ```
 historia/
-├── EntradaController.java
-├── EntradaService.java
-├── EntradaRepository.java
-├── EntradaClinicaEntity.java
-└── dto/        EntradaRequest, EntradaResponse
+├── controller/   EntradaController
+├── service/      EntradaService
+├── repository/   EntradaRepository
+├── entity/       EntradaClinicaEntity (y los enum del módulo)
+└── dto/          EntradaRequest, EntradaResponse
 ```
-
-Si un módulo crece demasiado, se divide **por funcionalidad** (`usuarios/paciente/`), nunca por capa.
 
 ### Capas de cada módulo
 
@@ -123,6 +121,7 @@ Si un módulo crece demasiado, se divide **por funcionalidad** (`usuarios/pacien
 - **Perfiles de usuario:** todos tienen fila en `usuarios`; paciente, médico y empleado de farmacia tienen además fila en su tabla con el **mismo id**, mapeada con `@OneToOne` + `@MapsId` (composición, no herencia). El administrador solo existe en `usuarios`.
 - **DTO:** `record` de Java, sufijos `Request` / `Response`. Las entidades nunca salen por la API.
 - **Esquema:** lo crea **Flyway**; Hibernate solo valida (`spring.jpa.hibernate.ddl-auto: validate`). Una migración aplicada **nunca se edita**: los cambios van en una nueva (`V4__…`).
+- **Rol y estado:** columnas `varchar` en la BD; en Java son `enum` (`RolUsuario`, `EstadoPrescripcion`) con `@Enumerated(EnumType.STRING)`, que limita los valores.
 - **Seguridad:** solo `POST /api/v1/auth/login` es pública. El JWT lleva `sub` (id del usuario), `rol`, `iat`, `exp`; un `JwtAuthenticationConverter` convierte `rol` en `ROLE_*`. El id del usuario se toma del token (`@AuthenticationPrincipal Jwt`), nunca de la URL.
 - **QR:** token aleatorio con `SecureRandom`; en BD solo se guarda su hash SHA-256.
 - **Dispensación:** transacción con bloqueo pesimista (`@Lock(PESSIMISTIC_WRITE)`) y `UNIQUE` como última defensa.
