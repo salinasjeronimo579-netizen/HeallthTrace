@@ -95,7 +95,9 @@ historia/
 ├── service/      EntradaService
 ├── repository/   EntradaRepository
 ├── entity/       EntradaClinicaEntity (y los enum del módulo)
-└── dto/          EntradaRequest, EntradaResponse
+└── dto/
+    ├── request/  EntradaRequest
+    └── response/ EntradaResponse
 ```
 
 ### Capas de cada módulo

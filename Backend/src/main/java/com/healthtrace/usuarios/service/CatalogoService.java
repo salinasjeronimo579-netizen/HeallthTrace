@@ -5,9 +5,9 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.healthtrace.usuarios.dto.EspecialidadResponse;
-import com.healthtrace.usuarios.dto.FarmaciaResponse;
-import com.healthtrace.usuarios.dto.TipoDocumentoResponse;
+import com.healthtrace.usuarios.dto.response.EspecialidadResponse;
+import com.healthtrace.usuarios.dto.response.FarmaciaResponse;
+import com.healthtrace.usuarios.dto.response.TipoDocumentoResponse;
 import com.healthtrace.usuarios.repository.EspecialidadRepository;
 import com.healthtrace.usuarios.repository.FarmaciaRepository;
 import com.healthtrace.usuarios.repository.TipoDocumentoRepository;

@@ -1,4 +1,4 @@
-package com.healthtrace.usuarios.dto;
+package com.healthtrace.usuarios.dto.request;
 
 import java.time.LocalDate;
 import java.util.UUID;

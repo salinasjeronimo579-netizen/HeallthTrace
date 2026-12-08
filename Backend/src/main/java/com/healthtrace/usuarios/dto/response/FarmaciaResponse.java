@@ -1,4 +1,4 @@
-package com.healthtrace.usuarios.dto;
+package com.healthtrace.usuarios.dto.response;
 
 import java.util.UUID;
 
