@@ -27,4 +27,23 @@ public class PacienteEntity {
     private String documento;
     private LocalDate fechaNacimiento;
     private String telefono;
+
+    protected PacienteEntity() {
+    }
+
+    public PacienteEntity(UsuarioEntity usuario, TipoDocumentoEntity tipoDocumento, String documento,
+                          LocalDate fechaNacimiento, String telefono) {
+        this.usuario = usuario;
+        this.tipoDocumento = tipoDocumento;
+        this.documento = documento;
+        this.fechaNacimiento = fechaNacimiento;
+        this.telefono = telefono;
+    }
+
+    public UUID getUsuarioId() { return usuarioId; }
+    public UsuarioEntity getUsuario() { return usuario; }
+    public TipoDocumentoEntity getTipoDocumento() { return tipoDocumento; }
+    public String getDocumento() { return documento; }
+    public LocalDate getFechaNacimiento() { return fechaNacimiento; }
+    public String getTelefono() { return telefono; }
 }

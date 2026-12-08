@@ -15,4 +15,7 @@ public class EspecialidadEntity {
     private Integer id;
 
     private String nombre;
+
+    public Integer getId() { return id; }
+    public String getNombre() { return nombre; }
 }

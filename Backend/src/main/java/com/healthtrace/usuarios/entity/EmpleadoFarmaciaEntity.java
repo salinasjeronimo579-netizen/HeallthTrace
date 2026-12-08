@@ -22,4 +22,12 @@ public class EmpleadoFarmaciaEntity {
 
     @ManyToOne
     private FarmaciaEntity farmacia;
+
+    protected EmpleadoFarmaciaEntity() {
+    }
+
+    public EmpleadoFarmaciaEntity(UsuarioEntity usuario, FarmaciaEntity farmacia) {
+        this.usuario = usuario;
+        this.farmacia = farmacia;
+    }
 }

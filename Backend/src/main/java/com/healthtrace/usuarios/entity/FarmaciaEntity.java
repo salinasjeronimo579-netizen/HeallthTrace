@@ -19,4 +19,9 @@ public class FarmaciaEntity {
     private String nombre;
     private String nit;
     private String direccion;
+
+    public UUID getId() { return id; }
+    public String getNombre() { return nombre; }
+    public String getNit() { return nit; }
+    public String getDireccion() { return direccion; }
 }

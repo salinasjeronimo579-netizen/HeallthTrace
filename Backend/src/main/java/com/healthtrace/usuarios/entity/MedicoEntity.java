@@ -24,4 +24,13 @@ public class MedicoEntity {
 
     @ManyToOne
     private EspecialidadEntity especialidad;
+
+    protected MedicoEntity() {
+    }
+
+    public MedicoEntity(UsuarioEntity usuario, String registroMedico, EspecialidadEntity especialidad) {
+        this.usuario = usuario;
+        this.registroMedico = registroMedico;
+        this.especialidad = especialidad;
+    }
 }
