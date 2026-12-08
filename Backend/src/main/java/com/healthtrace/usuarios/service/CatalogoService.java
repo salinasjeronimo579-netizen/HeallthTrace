@@ -21,22 +21,33 @@ public class CatalogoService {
     private final EspecialidadRepository especialidadRepository;
     private final FarmaciaRepository farmaciaRepository;
 
-    public CatalogoService(TipoDocumentoRepository tipoDocumentoRepository,
-                           EspecialidadRepository especialidadRepository, FarmaciaRepository farmaciaRepository) {
+    public CatalogoService(
+            TipoDocumentoRepository tipoDocumentoRepository,
+            EspecialidadRepository especialidadRepository,
+            FarmaciaRepository farmaciaRepository) {
         this.tipoDocumentoRepository = tipoDocumentoRepository;
         this.especialidadRepository = especialidadRepository;
         this.farmaciaRepository = farmaciaRepository;
     }
 
     public List<TipoDocumentoResponse> listarTiposDocumento() {
-        return tipoDocumentoRepository.findAll().stream().map(TipoDocumentoResponse::from).toList();
+        return tipoDocumentoRepository.findAll()
+                .stream()
+                .map(TipoDocumentoResponse::from)
+                .toList();
     }
 
     public List<EspecialidadResponse> listarEspecialidades() {
-        return especialidadRepository.findAll().stream().map(EspecialidadResponse::from).toList();
+        return especialidadRepository.findAll()
+                .stream()
+                .map(EspecialidadResponse::from)
+                .toList();
     }
 
     public List<FarmaciaResponse> listarFarmacias() {
-        return farmaciaRepository.findAll().stream().map(FarmaciaResponse::from).toList();
+        return farmaciaRepository.findAll()
+                .stream()
+                .map(FarmaciaResponse::from)
+                .toList();
     }
 }

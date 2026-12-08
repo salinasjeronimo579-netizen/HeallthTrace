@@ -7,6 +7,10 @@ import com.healthtrace.usuarios.entity.FarmaciaEntity;
 public record FarmaciaResponse(UUID id, String nombre, String nit, String direccion) {
 
     public static FarmaciaResponse from(FarmaciaEntity f) {
-        return new FarmaciaResponse(f.getId(), f.getNombre(), f.getNit(), f.getDireccion());
+        return new FarmaciaResponse(
+                f.getId(),
+                f.getNombre(),
+                f.getNit(),
+                f.getDireccion());
     }
 }

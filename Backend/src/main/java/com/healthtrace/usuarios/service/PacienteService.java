@@ -25,6 +25,8 @@ public class PacienteService {
         }
         String q = texto.trim();
         return pacienteRepository.findByUsuarioNombreContainingIgnoreCaseOrDocumentoContaining(q, q)
-                .stream().map(PacienteResponse::from).toList();
+                .stream()
+                .map(PacienteResponse::from)
+                .toList();
     }
 }

@@ -17,7 +17,15 @@ public class TipoDocumentoEntity {
     private String codigo;
     private String nombre;
 
-    public Integer getId() { return id; }
-    public String getCodigo() { return codigo; }
-    public String getNombre() { return nombre; }
+    public Integer getId() {
+        return id;
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
 }

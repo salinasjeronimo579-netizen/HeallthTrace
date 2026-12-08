@@ -12,5 +12,7 @@ public interface PacienteRepository extends JpaRepository<PacienteEntity, UUID> 
     boolean existsByTipoDocumentoIdAndDocumento(Integer tipoDocumentoId, String documento);
 
     // Busca por nombre del usuario (sin importar mayúsculas) o por número de documento
-    List<PacienteEntity> findByUsuarioNombreContainingIgnoreCaseOrDocumentoContaining(String nombre, String documento);
+    List<PacienteEntity> findByUsuarioNombreContainingIgnoreCaseOrDocumentoContaining(
+            String nombre,
+            String documento);
 }

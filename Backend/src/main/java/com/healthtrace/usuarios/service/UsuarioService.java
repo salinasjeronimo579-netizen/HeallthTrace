@@ -41,10 +41,15 @@ public class UsuarioService {
     private final PasswordEncoder passwordEncoder;
 
     // Spring pasa cada dependencia por el constructor (inyección de dependencias)
-    public UsuarioService(UsuarioRepository usuarioRepository, PacienteRepository pacienteRepository,
-                          MedicoRepository medicoRepository, EmpleadoFarmaciaRepository empleadoFarmaciaRepository,
-                          TipoDocumentoRepository tipoDocumentoRepository, EspecialidadRepository especialidadRepository,
-                          FarmaciaRepository farmaciaRepository, PasswordEncoder passwordEncoder) {
+    public UsuarioService(
+            UsuarioRepository usuarioRepository,
+            PacienteRepository pacienteRepository,
+            MedicoRepository medicoRepository,
+            EmpleadoFarmaciaRepository empleadoFarmaciaRepository,
+            TipoDocumentoRepository tipoDocumentoRepository,
+            EspecialidadRepository especialidadRepository,
+            FarmaciaRepository farmaciaRepository,
+            PasswordEncoder passwordEncoder) {
         this.usuarioRepository = usuarioRepository;
         this.pacienteRepository = pacienteRepository;
         this.medicoRepository = medicoRepository;
@@ -57,7 +62,10 @@ public class UsuarioService {
 
     @Transactional(readOnly = true)
     public List<UsuarioResponse> listar() {
-        return usuarioRepository.findAll().stream().map(UsuarioResponse::from).toList();
+        return usuarioRepository.findAll()
+                .stream()
+                .map(UsuarioResponse::from)
+                .toList();
     }
 
     // Crea el usuario y, según el rol, su perfil. Si algo falla, @Transactional deshace todo.
@@ -68,8 +76,12 @@ public class UsuarioService {
             throw new ConflictoException("El correo ya está registrado");
         }
 
-        UsuarioEntity usuario = usuarioRepository.save(new UsuarioEntity(
-                request.nombre().trim(), email, passwordEncoder.encode(request.password()), request.rol()));
+        UsuarioEntity usuario = new UsuarioEntity(
+                request.nombre().trim(),
+                email,
+                passwordEncoder.encode(request.password()),
+                request.rol());
+        usuarioRepository.save(usuario);
 
         switch (request.rol()) {
             case paciente -> crearPaciente(usuario, request);
@@ -89,7 +101,8 @@ public class UsuarioService {
         }
         usuario.setNombre(request.nombre().trim());
         usuario.setEmail(email);
-        return UsuarioResponse.from(usuario); // no hace falta save: JPA guarda los cambios al cerrar la transacción
+        // No hace falta save: JPA guarda los cambios al cerrar la transacción
+        return UsuarioResponse.from(usuario);
     }
 
     // Activar o desactivar: una cuenta inactiva no puede iniciar sesión (CU-01, PR-08)
@@ -101,7 +114,9 @@ public class UsuarioService {
     }
 
     private void crearPaciente(UsuarioEntity usuario, CrearUsuarioRequest request) {
-        if (request.tipoDocumentoId() == null || estaVacio(request.documento()) || request.fechaNacimiento() == null) {
+        if (request.tipoDocumentoId() == null
+                || estaVacio(request.documento())
+                || request.fechaNacimiento() == null) {
             throw new DatosInvalidosException("Un paciente necesita tipo de documento, documento y fecha de nacimiento");
         }
         TipoDocumentoEntity tipoDocumento = tipoDocumentoRepository.findById(request.tipoDocumentoId())
@@ -110,8 +125,13 @@ public class UsuarioService {
         if (pacienteRepository.existsByTipoDocumentoIdAndDocumento(tipoDocumento.getId(), documento)) {
             throw new ConflictoException("Ya existe un paciente con ese documento");
         }
-        pacienteRepository.save(new PacienteEntity(
-                usuario, tipoDocumento, documento, request.fechaNacimiento(), request.telefono()));
+        PacienteEntity paciente = new PacienteEntity(
+                usuario,
+                tipoDocumento,
+                documento,
+                request.fechaNacimiento(),
+                request.telefono());
+        pacienteRepository.save(paciente);
     }
 
     private void crearMedico(UsuarioEntity usuario, CrearUsuarioRequest request) {
