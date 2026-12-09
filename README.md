@@ -127,7 +127,7 @@ historia/
 - **Seguridad:** solo `POST /api/v1/auth/login` es pública. El JWT lleva `sub` (id del usuario), `rol`, `iat`, `exp`; un `JwtAuthenticationConverter` convierte `rol` en `ROLE_*`. El id del usuario se toma del token (`@AuthenticationPrincipal Jwt`), nunca de la URL.
 - **QR:** token aleatorio con `SecureRandom`; en BD solo se guarda su hash SHA-256.
 - **Dispensación:** transacción con bloqueo pesimista (`@Lock(PESSIMISTIC_WRITE)`) y `UNIQUE` como última defensa.
-- **Errores:** `GlobalExceptionHandler` responde 400, 401, 403, 404, 409 y 410 con un JSON único.
+- **Errores:** `GlobalExceptionHandler` responde 400, 401, 403, 404, 409 y 410 con un JSON único: el `ProblemDetail` de Spring (`type`, `title`, `status`, `detail`, `instance`). Los Services lanzan `RecursoNoEncontradoException` (404), `ConflictoException` (409) o `DatosInvalidosException` (400).
 
 API base: `http://localhost:8080/api/v1`. La lista completa de endpoints, con el módulo dueño de cada uno, está en la página 05 de Notion.
 
@@ -143,7 +143,7 @@ spring:
     import: optional:file:.env[.properties]
 ```
 
-`Backend/.env` **no se sube a Git** (está en `.gitignore`). Variables:
+`Backend/.env` **no se sube a Git** (está en `.gitignore`). Por ahora solo se usan las tres `SPRING_DATASOURCE_*`; las demás se agregan con el módulo que las necesita. Variables:
 
 | Variable | Ejemplo |
 |---|---|
@@ -177,7 +177,7 @@ Nunca se escriben secretos en `application.yaml`, en el código ni en los logs. 
 
 ## 8. Flujo de Git
 
-- Ramas: `master` (estable), `develop` (integración), `feature/<nombre>` por funcionalidad, que se une a `develop` al terminar.
+- Ramas: `master` (estable), `develop` (integración), `feature/<nombre>` por funcionalidad, que se une a `develop` al terminar. Después de fusionarla, la rama `feature/<nombre>` se borra.
 - **Todo el trabajo se hace en una subrama `feature/<nombre>`** creada desde `develop`. Nunca se hacen commits directamente en `master` ni en `develop`.
 - Commits con **Conventional Commits en español**: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`. Ejemplo: `feat(usuarios): crea entidades y repositorios`.
 - **Ningún commit lleva co-autor:** sin líneas `Co-Authored-By` ni firmas de herramientas o de IA en el mensaje.
@@ -202,8 +202,10 @@ Nunca se escriben secretos en `application.yaml`, en el código ni en los logs. 
 - [x] Documentación de análisis y diseño (Notion y `../Docs/`).
 - [x] Proyecto Spring Boot generado (Gradle Kotlin, Java 27) con sus dependencias.
 - [x] Proyecto React + Vite + TypeScript generado.
-- [ ] **Siguiente:** módulo `usuarios`: `application.yaml` y `.env`, migración `V1__esquema.sql`, entidades y repositorios, `SecurityConfig` mínimo (`PasswordEncoder`), Service y Controller con sus DTO.
-- [ ] Módulos `auth`, `auditoria`, `historia`, `prescripciones`, `dispensacion`.
+- [x] Esquema completo en `V1__esquema.sql` (14 tablas), con las entidades y repositorios de todos los módulos.
+- [x] Módulo `usuarios`: Services, Controllers y DTO, con `GlobalExceptionHandler` y `SecurityConfig` mínimo (`PasswordEncoder` y `@EnableMethodSecurity`). Falta publicar `AccionAuditada` (cuando exista `auditoria`).
+- [ ] **Siguiente:** módulo `auth` (login, JWT y `SecurityFilterChain`). Hasta entonces los endpoints quedan cerrados por la seguridad por defecto de Spring; las pruebas usan `@WithMockUser`.
+- [ ] Módulos `auditoria`, `historia`, `prescripciones`, `dispensacion`, y migraciones `V2` (trigger) y `V3` (datos iniciales).
 - [ ] Frontend: instalar Tailwind y React Router, pantallas por rol.
 
 ### Aún sin definir (preguntar antes de decidir)
