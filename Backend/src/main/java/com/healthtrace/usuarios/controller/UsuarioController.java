@@ -3,8 +3,6 @@ package com.healthtrace.usuarios.controller;
 import java.util.List;
 import java.util.UUID;
 
-import jakarta.validation.Valid;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +19,8 @@ import com.healthtrace.usuarios.dto.request.CambiarEstadoRequest;
 import com.healthtrace.usuarios.dto.request.CrearUsuarioRequest;
 import com.healthtrace.usuarios.dto.response.UsuarioResponse;
 import com.healthtrace.usuarios.service.UsuarioService;
+
+import jakarta.validation.Valid;
 
 // Gestión de usuarios (CU-02, RF-03): solo el administrador
 @RestController

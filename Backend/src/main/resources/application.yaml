@@ -10,3 +10,10 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate # Flyway crea el esquema; Hibernate solo comprueba que las entidades coincidan con las tablas
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiracion: ${JWT_EXPIRACION:8h}
+
+cors:
+  origin: ${CORS_ORIGIN:http://localhost:5173}

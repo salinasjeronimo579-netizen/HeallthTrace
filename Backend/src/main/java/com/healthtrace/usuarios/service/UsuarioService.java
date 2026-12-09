@@ -8,6 +8,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.healthtrace.shared.exception.ConflictoException;
+import com.healthtrace.shared.exception.CredencialesInvalidasException;
+import com.healthtrace.shared.exception.CuentaInactivaException;
 import com.healthtrace.shared.exception.DatosInvalidosException;
 import com.healthtrace.shared.exception.RecursoNoEncontradoException;
 import com.healthtrace.usuarios.dto.request.ActualizarUsuarioRequest;
@@ -110,6 +112,20 @@ public class UsuarioService {
     public UsuarioResponse cambiarEstado(UUID id, boolean activo) {
         UsuarioEntity usuario = buscar(id);
         usuario.setActivo(activo);
+        return UsuarioResponse.from(usuario);
+    }
+
+    // Usado por el módulo auth en el login (CU-01). Mismo mensaje si falla el correo o la contraseña,
+    // así no se revela qué correos existen.
+    @Transactional(readOnly = true)
+    public UsuarioResponse verificarCredenciales(String email, String password) {
+        UsuarioEntity usuario = usuarioRepository.findByEmail(normalizarEmail(email))
+                .filter(u -> passwordEncoder.matches(password, u.getPasswordHash()))
+                .orElseThrow(() -> new CredencialesInvalidasException("Correo o contraseña incorrectos"));
+
+        if (!usuario.isActivo()) {
+            throw new CuentaInactivaException("Tu cuenta está inactiva. Contacta al administrador");
+        }
         return UsuarioResponse.from(usuario);
     }
 

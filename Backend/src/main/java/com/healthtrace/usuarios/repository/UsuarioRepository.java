@@ -1,5 +1,6 @@
 package com.healthtrace.usuarios.repository;
 
+import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -7,6 +8,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.healthtrace.usuarios.entity.UsuarioEntity;
 
 public interface UsuarioRepository extends JpaRepository<UsuarioEntity, UUID> {
+
+    Optional<UsuarioEntity> findByEmail(String email);
 
     boolean existsByEmail(String email);
 

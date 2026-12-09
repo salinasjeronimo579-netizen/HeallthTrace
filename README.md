@@ -143,7 +143,7 @@ spring:
     import: optional:file:.env[.properties]
 ```
 
-`Backend/.env` **no se sube a Git** (está en `.gitignore`). Por ahora solo se usan las tres `SPRING_DATASOURCE_*`; las demás se agregan con el módulo que las necesita. Variables:
+`Backend/.env` **no se sube a Git** (está en `.gitignore`). Por ahora se usan `SPRING_DATASOURCE_*`, `JWT_SECRET`, `JWT_EXPIRACION` (por defecto `8h`) y `CORS_ORIGIN` (por defecto `http://localhost:5173`); las de vigencias se agregan con su módulo. Las pruebas usan el perfil `test` (`src/test/resources/application-test.yaml`), con su propio `JWT_SECRET`. Variables:
 
 | Variable | Ejemplo |
 |---|---|
@@ -204,8 +204,9 @@ Nunca se escriben secretos en `application.yaml`, en el código ni en los logs. 
 - [x] Proyecto React + Vite + TypeScript generado.
 - [x] Esquema completo en `V1__esquema.sql` (14 tablas), con las entidades y repositorios de todos los módulos.
 - [x] Módulo `usuarios`: Services, Controllers y DTO, con `GlobalExceptionHandler` y `SecurityConfig` mínimo (`PasswordEncoder` y `@EnableMethodSecurity`). Falta publicar `AccionAuditada` (cuando exista `auditoria`).
-- [ ] **Siguiente:** módulo `auth` (login, JWT y `SecurityFilterChain`). Hasta entonces los endpoints quedan cerrados por la seguridad por defecto de Spring; las pruebas usan `@WithMockUser`.
-- [ ] Módulos `auditoria`, `historia`, `prescripciones`, `dispensacion`, y migraciones `V2` (trigger) y `V3` (datos iniciales).
+- [x] Módulo `auth`: `POST /api/v1/auth/login` entrega el JWT; `SecurityConfig` completo (sin sesión, Resource Server, `rol` → `ROLE_*`, CORS). Falta auditar el login (cuando exista `auditoria`).
+- [ ] **Siguiente:** módulo `auditoria`, para registrar las acciones de `usuarios` y `auth`.
+- [ ] Módulos `historia`, `prescripciones`, `dispensacion`, y migraciones `V2` (trigger) y `V3` (datos iniciales).
 - [ ] Frontend: instalar Tailwind y React Router, pantallas por rol.
 
 ### Aún sin definir (preguntar antes de decidir)
