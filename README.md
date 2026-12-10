@@ -203,10 +203,11 @@ Nunca se escriben secretos en `application.yaml`, en el código ni en los logs. 
 - [x] Proyecto Spring Boot generado (Gradle Kotlin, Java 27) con sus dependencias.
 - [x] Proyecto React + Vite + TypeScript generado.
 - [x] Esquema completo en `V1__esquema.sql` (14 tablas), con las entidades y repositorios de todos los módulos.
-- [x] Módulo `usuarios`: Services, Controllers y DTO, con `GlobalExceptionHandler` y `SecurityConfig` mínimo (`PasswordEncoder` y `@EnableMethodSecurity`). Falta publicar `AccionAuditada` (cuando exista `auditoria`).
-- [x] Módulo `auth`: `POST /api/v1/auth/login` entrega el JWT; `SecurityConfig` completo (sin sesión, Resource Server, `rol` → `ROLE_*`, CORS). Falta auditar el login (cuando exista `auditoria`).
-- [ ] **Siguiente:** módulo `auditoria`, para registrar las acciones de `usuarios` y `auth`.
-- [ ] Módulos `historia`, `prescripciones`, `dispensacion`, y migraciones `V2` (trigger) y `V3` (datos iniciales).
+- [x] Módulo `usuarios`: Services, Controllers y DTO, con `GlobalExceptionHandler` y `SecurityConfig` mínimo (`PasswordEncoder` y `@EnableMethodSecurity`).
+- [x] Módulo `auth`: `POST /api/v1/auth/login` entrega el JWT; `SecurityConfig` completo (sin sesión, Resource Server, `rol` → `ROLE_*`, CORS).
+- [x] Módulo `auditoria`: `AuditoriaListener` guarda cada `AccionAuditada`; `GET /api/v1/auditoria` (solo admin) con filtros `usuarioId`, `accion`, `desde` y `hasta`. Acciones registradas: `LOGIN`, `LOGIN_FALLIDO`, `CREAR_USUARIO`, `ACTUALIZAR_USUARIO`, `ACTIVAR_USUARIO` y `DESACTIVAR_USUARIO`.
+- [ ] **Siguiente:** módulo `historia` (entradas clínicas) y migración `V2` (trigger de inmutabilidad).
+- [ ] Módulos `prescripciones`, `dispensacion`, y migración `V3` (datos iniciales).
 - [ ] Frontend: instalar Tailwind y React Router, pantallas por rol.
 
 ### Aún sin definir (preguntar antes de decidir)

@@ -47,7 +47,7 @@ class AuthControllerTest {
                 "admin@correo.com",
                 "clave1234",
                 RolUsuario.admin,
-                null, null, null, null, null, null, null)).id();
+                null, null, null, null, null, null, null), null).id();
     }
 
     @Test
@@ -70,7 +70,7 @@ class AuthControllerTest {
 
     @Test
     void cuentaDesactivadaNoPuedeEntrar() throws Exception { // PR-03
-        usuarioService.cambiarEstado(adminId, false);
+        usuarioService.cambiarEstado(adminId, false, null);
 
         login("admin@correo.com", "clave1234")
                 .andExpect(status().isForbidden());

@@ -27,4 +27,48 @@ public class AuditoriaEntity {
 
     @CreationTimestamp
     private Instant createdAt;
+
+    protected AuditoriaEntity() {
+    }
+
+    public AuditoriaEntity(
+            UUID usuarioId,
+            String accion,
+            String entidad,
+            UUID entidadId,
+            String ip) {
+        this.usuarioId = usuarioId;
+        this.accion = accion;
+        this.entidad = entidad;
+        this.entidadId = entidadId;
+        this.ip = ip;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public UUID getUsuarioId() {
+        return usuarioId;
+    }
+
+    public String getAccion() {
+        return accion;
+    }
+
+    public String getEntidad() {
+        return entidad;
+    }
+
+    public UUID getEntidadId() {
+        return entidadId;
+    }
+
+    public String getIp() {
+        return ip;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
 }

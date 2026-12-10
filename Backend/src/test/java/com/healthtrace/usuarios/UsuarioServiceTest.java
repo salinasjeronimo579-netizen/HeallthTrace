@@ -52,7 +52,7 @@ class UsuarioServiceTest {
 
     @Test
     void creaPacienteActivoConContrasenaCifrada() { // PR-06, PR-09
-        UsuarioResponse creado = usuarioService.crear(paciente("Ana@Correo.com", "123"));
+        UsuarioResponse creado = usuarioService.crear(paciente("Ana@Correo.com", "123"), null);
 
         assertTrue(creado.activo());
         assertEquals("ana@correo.com", creado.email());
@@ -63,21 +63,24 @@ class UsuarioServiceTest {
 
     @Test
     void rechazaCorreoYDocumentoRepetidos() { // PR-07
-        usuarioService.crear(paciente("ana@correo.com", "123"));
+        usuarioService.crear(paciente("ana@correo.com", "123"), null);
 
-        assertThrows(ConflictoException.class, () -> usuarioService.crear(paciente("ANA@correo.com", "999")));
-        assertThrows(ConflictoException.class, () -> usuarioService.crear(paciente("otra@correo.com", "123")));
+        assertThrows(ConflictoException.class, () ->
+                usuarioService.crear(paciente("ANA@correo.com", "999"), null));
+        assertThrows(ConflictoException.class, () ->
+                usuarioService.crear(paciente("otra@correo.com", "123"), null));
     }
 
     @Test
     void pacienteSinDocumentoEsInvalido() {
-        assertThrows(DatosInvalidosException.class, () -> usuarioService.crear(paciente("ana@correo.com", " ")));
+        assertThrows(DatosInvalidosException.class, () ->
+                usuarioService.crear(paciente("ana@correo.com", " "), null));
     }
 
     @Test
     void desactivaUnaCuenta() { // PR-08
-        UsuarioResponse creado = usuarioService.crear(paciente("ana@correo.com", "123"));
+        UsuarioResponse creado = usuarioService.crear(paciente("ana@correo.com", "123"), null);
 
-        assertFalse(usuarioService.cambiarEstado(creado.id(), false).activo());
+        assertFalse(usuarioService.cambiarEstado(creado.id(), false, null).activo());
     }
 }

@@ -3,10 +3,12 @@ package com.healthtrace.usuarios.service;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.healthtrace.shared.event.AccionAuditada;
 import com.healthtrace.shared.exception.ConflictoException;
 import com.healthtrace.shared.exception.CredencialesInvalidasException;
 import com.healthtrace.shared.exception.CuentaInactivaException;
@@ -41,6 +43,7 @@ public class UsuarioService {
     private final EspecialidadRepository especialidadRepository;
     private final FarmaciaRepository farmaciaRepository;
     private final PasswordEncoder passwordEncoder;
+    private final ApplicationEventPublisher eventos;
 
     // Spring pasa cada dependencia por el constructor (inyección de dependencias)
     public UsuarioService(
@@ -51,7 +54,8 @@ public class UsuarioService {
             TipoDocumentoRepository tipoDocumentoRepository,
             EspecialidadRepository especialidadRepository,
             FarmaciaRepository farmaciaRepository,
-            PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            ApplicationEventPublisher eventos) {
         this.usuarioRepository = usuarioRepository;
         this.pacienteRepository = pacienteRepository;
         this.medicoRepository = medicoRepository;
@@ -60,6 +64,7 @@ public class UsuarioService {
         this.especialidadRepository = especialidadRepository;
         this.farmaciaRepository = farmaciaRepository;
         this.passwordEncoder = passwordEncoder;
+        this.eventos = eventos;
     }
 
     @Transactional(readOnly = true)
@@ -71,8 +76,9 @@ public class UsuarioService {
     }
 
     // Crea el usuario y, según el rol, su perfil. Si algo falla, @Transactional deshace todo.
+    // actorId: el administrador que hace la acción (viene del JWT)
     @Transactional
-    public UsuarioResponse crear(CrearUsuarioRequest request) {
+    public UsuarioResponse crear(CrearUsuarioRequest request, UUID actorId) {
         String email = normalizarEmail(request.email());
         if (usuarioRepository.existsByEmail(email)) {
             throw new ConflictoException("El correo ya está registrado");
@@ -91,11 +97,12 @@ public class UsuarioService {
             case farmacia -> crearEmpleadoFarmacia(usuario, request);
             case admin -> { } // el administrador solo existe en la tabla usuarios
         }
+        auditar(actorId, "CREAR_USUARIO", usuario.getId());
         return UsuarioResponse.from(usuario);
     }
 
     @Transactional
-    public UsuarioResponse actualizar(UUID id, ActualizarUsuarioRequest request) {
+    public UsuarioResponse actualizar(UUID id, ActualizarUsuarioRequest request, UUID actorId) {
         UsuarioEntity usuario = buscar(id);
         String email = normalizarEmail(request.email());
         if (usuarioRepository.existsByEmailAndIdNot(email, id)) {
@@ -103,15 +110,17 @@ public class UsuarioService {
         }
         usuario.setNombre(request.nombre().trim());
         usuario.setEmail(email);
+        auditar(actorId, "ACTUALIZAR_USUARIO", id);
         // No hace falta save: JPA guarda los cambios al cerrar la transacción
         return UsuarioResponse.from(usuario);
     }
 
     // Activar o desactivar: una cuenta inactiva no puede iniciar sesión (CU-01, PR-08)
     @Transactional
-    public UsuarioResponse cambiarEstado(UUID id, boolean activo) {
+    public UsuarioResponse cambiarEstado(UUID id, boolean activo, UUID actorId) {
         UsuarioEntity usuario = buscar(id);
         usuario.setActivo(activo);
+        auditar(actorId, activo ? "ACTIVAR_USUARIO" : "DESACTIVAR_USUARIO", id);
         return UsuarioResponse.from(usuario);
     }
 
@@ -173,6 +182,11 @@ public class UsuarioService {
         FarmaciaEntity farmacia = farmaciaRepository.findById(request.farmaciaId())
                 .orElseThrow(() -> new RecursoNoEncontradoException("Farmacia no encontrada"));
         empleadoFarmaciaRepository.save(new EmpleadoFarmaciaEntity(usuario, farmacia));
+    }
+
+    // El módulo auditoria escucha este evento y lo guarda en la misma transacción
+    private void auditar(UUID actorId, String accion, UUID usuarioAfectado) {
+        eventos.publishEvent(new AccionAuditada(actorId, accion, "usuarios", usuarioAfectado));
     }
 
     private UsuarioEntity buscar(UUID id) {
