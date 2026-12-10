@@ -143,7 +143,7 @@ spring:
     import: optional:file:.env[.properties]
 ```
 
-`Backend/.env` **no se sube a Git** (está en `.gitignore`). Por ahora se usan `SPRING_DATASOURCE_*`, `JWT_SECRET`, `JWT_EXPIRACION` (por defecto `8h`) y `CORS_ORIGIN` (por defecto `http://localhost:5173`); las de vigencias se agregan con su módulo. Las pruebas usan el perfil `test` (`src/test/resources/application-test.yaml`), con su propio `JWT_SECRET`. Variables:
+`Backend/.env` **no se sube a Git** (está en `.gitignore`). Para crearlo, copia `Backend/.env.example` como `.env` y llena los valores. Por ahora se usan `SPRING_DATASOURCE_*`, `JWT_SECRET`, `JWT_EXPIRACION` (por defecto `8h`) y `CORS_ORIGIN` (por defecto `http://localhost:5173`); las de vigencias se agregan con su módulo. Las pruebas usan el perfil `test` (`src/test/resources/application-test.yaml`), con su propio `JWT_SECRET`. Variables:
 
 | Variable | Ejemplo |
 |---|---|
