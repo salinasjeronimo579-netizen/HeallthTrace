@@ -63,12 +63,18 @@ class AuditoriaTest {
         login("admin@correo.com", "clave1234");
         login("admin@correo.com", "mala");
 
-        mockMvc.perform(get("/api/v1/auditoria").param("accion", "CREAR_USUARIO").with(como("ADMIN")))
+        // Se filtra por el admin de esta prueba para no contar registros de otras pruebas
+        mockMvc.perform(get("/api/v1/auditoria")
+                        .param("accion", "CREAR_USUARIO")
+                        .param("usuarioId", adminId.toString())
+                        .with(como("ADMIN")))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(2)) // el admin del @BeforeEach y "Otro"
-                .andExpect(jsonPath("$[0].usuarioId").value(adminId.toString()));
+                .andExpect(jsonPath("$.length()").value(1)); // creó a "Otro"
 
-        mockMvc.perform(get("/api/v1/auditoria").param("accion", "LOGIN").with(como("ADMIN")))
+        mockMvc.perform(get("/api/v1/auditoria")
+                        .param("accion", "LOGIN")
+                        .param("usuarioId", adminId.toString())
+                        .with(como("ADMIN")))
                 .andExpect(jsonPath("$.length()").value(1));
 
         mockMvc.perform(get("/api/v1/auditoria").param("accion", "LOGIN_FALLIDO").with(como("ADMIN")))

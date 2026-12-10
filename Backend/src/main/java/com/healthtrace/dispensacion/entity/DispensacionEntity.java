@@ -19,13 +19,38 @@ public class DispensacionEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    private UUID prescripcionId; // módulo prescripciones: va por id
+    private UUID prescripcionId; // módulo prescripciones: va por id (UNIQUE en la BD: RN-03)
 
     @OneToOne
     private QrTokenEntity qrToken;
 
-    private UUID empleadoId; // módulo usuarios: va por id
+    private UUID empleadoId; // módulo usuarios: va por id. La farmacia se obtiene a través de él.
 
     @CreationTimestamp
     private Instant createdAt;
+
+    protected DispensacionEntity() {
+    }
+
+    public DispensacionEntity(UUID prescripcionId, QrTokenEntity qrToken, UUID empleadoId) {
+        this.prescripcionId = prescripcionId;
+        this.qrToken = qrToken;
+        this.empleadoId = empleadoId;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public UUID getPrescripcionId() {
+        return prescripcionId;
+    }
+
+    public UUID getEmpleadoId() {
+        return empleadoId;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
 }
