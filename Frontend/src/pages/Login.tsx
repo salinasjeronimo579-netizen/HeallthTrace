@@ -45,7 +45,7 @@ export function Login() {
         </div>
 
         <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-10">
-          <Simbolo animado claro className="size-16 shrink-0 sm:size-20 lg:size-[min(340px,32vh)]" />
+          <Simbolo animado claro className="size-24 shrink-0 lg:size-[min(340px,32vh)]" />
           <div>
             <p className="text-2xl font-extrabold tracking-[-0.03em] lg:hidden">
               Health<span className="text-teal-claro">Trace</span>
@@ -61,7 +61,7 @@ export function Login() {
         </div>
       </aside>
 
-      <section className="flex items-start px-6 py-10 sm:px-10 lg:col-span-7 lg:items-center lg:px-[10%]">
+      <section className="flex items-start px-6 py-10 sm:px-10 lg:col-span-7 lg:px-[10%] lg:pt-[24vh]">
         <form onSubmit={enviar} noValidate className="entrar w-full max-w-[380px]">
           <h1 className="text-[2rem] leading-tight font-extrabold tracking-[-0.03em]">Inicia sesión</h1>
           <p className="mt-2 text-pizarra-suave">Usa el correo y la contraseña que te asignó el administrador.</p>
@@ -130,10 +130,19 @@ export function Login() {
           >
             {cargando ? 'Verificando…' : 'Ingresar'}
             {cargando && (
-              <span
-                aria-hidden="true"
-                className="absolute bottom-0 left-0 h-[3px] w-2/5 animate-[recorrer_1.1s_ease-in-out_infinite] rounded-full bg-cian-claro"
-              />
+              // Un trazo corto recorre el borde del botón mientras responde la API
+              <svg aria-hidden="true" className="pointer-events-none absolute inset-[1.5px] overflow-visible">
+                <rect
+                  width="100%"
+                  height="100%"
+                  rx="10.5"
+                  pathLength={1}
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  fill="none"
+                  className="animate-[trazar_1.4s_linear_infinite] stroke-cian-claro [stroke-dasharray:0.16_0.84]"
+                />
+              </svg>
             )}
           </button>
         </form>
@@ -143,7 +152,7 @@ export function Login() {
 }
 
 function claseInput(invalido: boolean) {
-  return `peer h-12 w-full rounded-xl border bg-white px-4 text-base text-pizarra placeholder:text-pizarra-suave/70 transition-colors duration-150 outline-none hover:border-teal/60 focus:border-cian ${
+  return `peer h-12 w-full rounded-xl border bg-white px-4 text-base text-pizarra placeholder:text-pizarra-suave/85 transition-colors duration-150 outline-none hover:border-teal/60 focus:border-cian ${
     invalido ? 'border-error/60' : 'border-linea'
   }`
 }

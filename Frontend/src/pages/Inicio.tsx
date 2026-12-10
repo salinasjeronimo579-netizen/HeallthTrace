@@ -34,9 +34,9 @@ export function Inicio() {
 
   return (
     <div className="min-h-dvh">
-      <header className="border-b border-linea bg-white/70 backdrop-blur-sm">
+      <header className="border-b border-linea bg-white">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-          <Logo />
+          <Logo animado />
           <button
             type="button"
             onClick={cerrarSesion}
@@ -63,26 +63,22 @@ export function Inicio() {
           <p className="mt-4 max-w-[60ch] text-pretty text-pizarra-suave">{rol.descripcion}</p>
         </section>
 
-        <section
-          className="entrar mt-12 rounded-2xl border border-linea bg-white px-6 pt-8 pb-7 sm:px-10"
-          style={{ animationDelay: '0.15s' }}
-        >
-          <h2 className="text-lg font-bold">
+        <section className="mt-14 border-t border-linea pt-10 sm:mt-16">
+          <h2 className="text-xl font-bold tracking-[-0.02em]">
             {usuario.rol === 'admin' ? 'El recorrido que supervisas' : 'Tu lugar en el recorrido'}
           </h2>
           <p className="mt-1 text-sm text-pizarra-suave">
             Cada prescripción pasa por estos tres pasos y se dispensa una sola vez.
           </p>
-          <div className="mt-8">
-            <Flujo activo={usuario.rol} />
+          <div className="mt-10 sm:mt-12">
+            <Flujo activo={usuario.rol} grande />
           </div>
         </section>
 
-        <section className="entrar mt-6" style={{ animationDelay: '0.3s' }}>
+        <section className="mt-14">
           <h2 className="sr-only">Datos de la sesión</h2>
-          <dl className="grid gap-x-10 gap-y-5 rounded-2xl bg-bruma px-6 py-6 sm:grid-cols-2 sm:px-10">
+          <dl className="grid gap-x-10 gap-y-5 rounded-2xl bg-bruma px-6 py-6 sm:grid-cols-3 sm:px-10">
             <Dato etiqueta="Correo" valor={usuario.email} />
-            <Dato etiqueta="Rol" valor={rol.nombre} />
             <Dato etiqueta="La sesión vence" valor={expira ? formatoFecha.format(expira) : '—'} />
             <Dato etiqueta="Estado de la cuenta" valor={usuario.activo ? 'Activa' : 'Inactiva'} />
           </dl>

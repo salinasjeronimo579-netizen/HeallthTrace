@@ -43,10 +43,10 @@ export function Simbolo({
 }
 
 // Logo horizontal: símbolo + wordmark. "claro" es para fondos oscuros (texto blanco).
-export function Logo({ claro = false }: { claro?: boolean }) {
+export function Logo({ claro = false, animado = false }: { claro?: boolean; animado?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5">
-      <Simbolo claro={claro} className="size-8" />
+      <Simbolo claro={claro} animado={animado} className="size-8" />
       <span className={`text-xl font-extrabold tracking-[-0.03em] ${claro ? 'text-white' : 'text-pizarra'}`}>
         Health<span className={claro ? 'text-teal-claro' : 'text-cian'}>Trace</span>
       </span>

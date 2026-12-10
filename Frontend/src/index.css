@@ -41,6 +41,7 @@
 @layer base {
   html {
     color-scheme: light;
+    scrollbar-color: var(--color-linea) transparent;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -79,16 +80,6 @@
   }
   to {
     transform: scale(1);
-  }
-}
-
-/* Trazo que recorre el botón mientras espera la respuesta */
-@keyframes recorrer {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(250%);
   }
 }
 

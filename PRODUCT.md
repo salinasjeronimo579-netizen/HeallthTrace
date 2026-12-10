@@ -27,7 +27,7 @@ Sistema web de historia clínica y prescripción digital. Sustituye la receta en
 
 ## Brand Commitments
 - Tono: técnico y preciso, que transmita calma. Con vida: microinteracciones y animaciones al interactuar (p. ej. al pulsar botones); la página no debe sentirse estática.
-- Identidad (logo, colores): la aporta el usuario. Pendiente de recibir.
+- Identidad: logo y paleta en `../Docs/LogoHealthTrace.jpeg` (símbolo redibujado en SVG en `Frontend/src/components/Logo.tsx`). Colores: Teal Clínico #0D7377, Cian Trazabilidad #0284C7, Pizarra Oscuro #0F172A, Bruma Clínica #E6F4F4.
 - Idioma: español.
 
 ## Evidence on Hand

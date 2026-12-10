@@ -20,7 +20,7 @@ STORY: El visitante ve la marca dibujarse, escribe correo y contraseña, pulsa I
 
 FIRST VIEWPORT: Escritorio: dos columnas; izquierda (5/12) panel Teal a toda altura con el símbolo grande (≈340px) dibujándose y wordmark + lema abajo; derecha formulario alineado a la izquierda, ancho ≤380px, título "Inicia sesión", correo, contraseña con mostrar/ocultar, botón Ingresar a todo el ancho. Móvil: banda Teal arriba con símbolo ≈96px, formulario debajo.
 
-FORM: panel dividido con trazo animado; seed: none (pinned) "al entrar se nos presente un login ... la página main nos muestre el nombre del usuario con su respectivo rol".
+FORM: panel dividido con trazo animado; seed: none (pinned) "el logo está en Docs/LogoHealthTrace ... en esta imagen también te deje los colores principales que quiero que use la página" + "que sea algo técnico, y que la web transmita calma, pero ... animaciones al clickear un botón" + "al entrar se nos presente un login ... la página main nos muestre el nombre del usuario con su respectivo rol".
 Signature interaction: dibujo del símbolo al cargar (stroke-dashoffset, ease-out exponencial, puntos al final); botón con compresión al pulsar y trazo de carga; en Inicio el nodo del rol late sobre la línea del flujo.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
