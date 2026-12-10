@@ -73,4 +73,14 @@ public class EntradaService {
                 .map(EntradaResponse::from)
                 .toList();
     }
+
+    // Usado por prescripciones: la prescripción debe salir de una consulta de ese mismo paciente
+    @Transactional(readOnly = true)
+    public void verificarPertenece(UUID entradaId, UUID pacienteId) {
+        EntradaClinicaEntity entrada = entradaRepository.findById(entradaId)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Entrada clínica no encontrada"));
+        if (!entrada.getPacienteId().equals(pacienteId)) {
+            throw new DatosInvalidosException("La entrada clínica pertenece a otro paciente");
+        }
+    }
 }

@@ -17,3 +17,8 @@ jwt:
 
 cors:
   origin: ${CORS_ORIGIN:http://localhost:5173}
+
+# RN-04
+vigencia:
+  prescripcion-dias: ${PRESCRIPCION_VIGENCIA_DIAS:30}
+  qr-minutos: ${QR_VIGENCIA_MINUTOS:15}

@@ -27,4 +27,42 @@ public class PrescripcionItemEntity {
     private String frecuencia;
     private String duracion;
     private int cantidad;
+
+    protected PrescripcionItemEntity() {
+    }
+
+    public PrescripcionItemEntity(
+            PrescripcionEntity prescripcion,
+            MedicamentoEntity medicamento,
+            String dosis,
+            String frecuencia,
+            String duracion,
+            int cantidad) {
+        this.prescripcion = prescripcion;
+        this.medicamento = medicamento;
+        this.dosis = dosis;
+        this.frecuencia = frecuencia;
+        this.duracion = duracion;
+        this.cantidad = cantidad;
+    }
+
+    public MedicamentoEntity getMedicamento() {
+        return medicamento;
+    }
+
+    public String getDosis() {
+        return dosis;
+    }
+
+    public String getFrecuencia() {
+        return frecuencia;
+    }
+
+    public String getDuracion() {
+        return duracion;
+    }
+
+    public int getCantidad() {
+        return cantidad;
+    }
 }

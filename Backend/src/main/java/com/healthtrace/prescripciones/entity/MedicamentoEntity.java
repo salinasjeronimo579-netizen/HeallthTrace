@@ -17,4 +17,20 @@ public class MedicamentoEntity {
     private String nombre;
     private String concentracion;
     private String presentacion;
+
+    public Integer getId() {
+        return id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getConcentracion() {
+        return concentracion;
+    }
+
+    public String getPresentacion() {
+        return presentacion;
+    }
 }

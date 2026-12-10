@@ -207,7 +207,8 @@ Nunca se escriben secretos en `application.yaml`, en el código ni en los logs. 
 - [x] Módulo `auth`: `POST /api/v1/auth/login` entrega el JWT; `SecurityConfig` completo (sin sesión, Resource Server, `rol` → `ROLE_*`, CORS).
 - [x] Módulo `auditoria`: `AuditoriaListener` guarda cada `AccionAuditada`; `GET /api/v1/auditoria` (solo admin) con filtros `usuarioId`, `accion`, `desde` y `hasta`. Acciones registradas: `LOGIN`, `LOGIN_FALLIDO`, `CREAR_USUARIO`, `ACTUALIZAR_USUARIO`, `ACTIVAR_USUARIO` y `DESACTIVAR_USUARIO`.
 - [x] Módulo `historia`: `POST` y `GET /api/v1/pacientes/{id}/entradas` (médico) y `GET /api/v1/me/entradas` (paciente), la más reciente primero. Migración `V2` con el trigger de inmutabilidad. Las correcciones apuntan a una entrada del mismo paciente. Publica `CREAR_ENTRADA` en la auditoría (solo ids).
-- [ ] **Siguiente:** módulo `prescripciones`.
+- [x] Módulo `prescripciones`: `GET /medicamentos?q=` y `POST /prescripciones` (médico), `GET /me/prescripciones` (paciente). Vence a los `PRESCRIPCION_VIGENCIA_DIAS` (30); "vencida" se calcula. Ofrece a `dispensacion` las verificaciones del QR (403/409/410), los datos para farmacia (solo medicamento, dosis y cantidad) y `marcarDispensada` con bloqueo pesimista.
+- [ ] **Siguiente:** módulo `dispensacion`.
 - [ ] Módulo `dispensacion` y migración `V3` (datos iniciales).
 - [ ] Frontend: instalar Tailwind y React Router, pantallas por rol.
 
