@@ -89,7 +89,7 @@ public class UsuarioService {
                 email,
                 passwordEncoder.encode(request.password()),
                 request.rol());
-        usuarioRepository.save(usuario);
+        usuarioRepository.saveAndFlush(usuario); // flush: escribe ya en la BD para que createdAt tenga valor
 
         switch (request.rol()) {
             case paciente -> crearPaciente(usuario, request);

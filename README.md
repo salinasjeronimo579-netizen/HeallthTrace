@@ -206,8 +206,9 @@ Nunca se escriben secretos en `application.yaml`, en el código ni en los logs. 
 - [x] Módulo `usuarios`: Services, Controllers y DTO, con `GlobalExceptionHandler` y `SecurityConfig` mínimo (`PasswordEncoder` y `@EnableMethodSecurity`).
 - [x] Módulo `auth`: `POST /api/v1/auth/login` entrega el JWT; `SecurityConfig` completo (sin sesión, Resource Server, `rol` → `ROLE_*`, CORS).
 - [x] Módulo `auditoria`: `AuditoriaListener` guarda cada `AccionAuditada`; `GET /api/v1/auditoria` (solo admin) con filtros `usuarioId`, `accion`, `desde` y `hasta`. Acciones registradas: `LOGIN`, `LOGIN_FALLIDO`, `CREAR_USUARIO`, `ACTUALIZAR_USUARIO`, `ACTIVAR_USUARIO` y `DESACTIVAR_USUARIO`.
-- [ ] **Siguiente:** módulo `historia` (entradas clínicas) y migración `V2` (trigger de inmutabilidad).
-- [ ] Módulos `prescripciones`, `dispensacion`, y migración `V3` (datos iniciales).
+- [x] Módulo `historia`: `POST` y `GET /api/v1/pacientes/{id}/entradas` (médico) y `GET /api/v1/me/entradas` (paciente), la más reciente primero. Migración `V2` con el trigger de inmutabilidad. Las correcciones apuntan a una entrada del mismo paciente. Publica `CREAR_ENTRADA` en la auditoría (solo ids).
+- [ ] **Siguiente:** módulo `prescripciones`.
+- [ ] Módulo `dispensacion` y migración `V3` (datos iniciales).
 - [ ] Frontend: instalar Tailwind y React Router, pantallas por rol.
 
 ### Aún sin definir (preguntar antes de decidir)

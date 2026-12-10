@@ -55,6 +55,7 @@ class UsuarioServiceTest {
         UsuarioResponse creado = usuarioService.crear(paciente("Ana@Correo.com", "123"), null);
 
         assertTrue(creado.activo());
+        assertTrue(creado.createdAt() != null, "la respuesta debe traer la fecha de creación");
         assertEquals("ana@correo.com", creado.email());
         String hash = usuarioRepository.findById(creado.id()).orElseThrow().getPasswordHash();
         assertTrue(hash.startsWith("$2"), "debe ser un hash bcrypt");

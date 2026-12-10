@@ -1,10 +1,12 @@
 package com.healthtrace.usuarios.service;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.healthtrace.shared.exception.RecursoNoEncontradoException;
 import com.healthtrace.usuarios.dto.response.PacienteResponse;
 import com.healthtrace.usuarios.repository.PacienteRepository;
 
@@ -28,5 +30,13 @@ public class PacienteService {
                 .stream()
                 .map(PacienteResponse::from)
                 .toList();
+    }
+
+    // Usado por otros módulos (historia, prescripciones) antes de guardar algo de un paciente
+    @Transactional(readOnly = true)
+    public void verificarExiste(UUID pacienteId) {
+        if (!pacienteRepository.existsById(pacienteId)) {
+            throw new RecursoNoEncontradoException("Paciente no encontrado");
+        }
     }
 }
