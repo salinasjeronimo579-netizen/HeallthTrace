@@ -143,7 +143,7 @@ spring:
     import: optional:file:.env[.properties]
 ```
 
-`Backend/.env` **no se sube a Git** (está en `.gitignore`). Por ahora se usan `SPRING_DATASOURCE_*`, `JWT_SECRET`, `JWT_EXPIRACION` (por defecto `8h`) y `CORS_ORIGIN` (por defecto `http://localhost:5173`); las de vigencias se agregan con su módulo. Las pruebas usan el perfil `test` (`src/test/resources/application-test.yaml`), con su propio `JWT_SECRET`. Variables:
+`Backend/.env` **no se sube a Git** (está en `.gitignore`). Para crearlo, copia `Backend/.env.example` como `.env` y llena los valores. Por ahora se usan `SPRING_DATASOURCE_*`, `JWT_SECRET`, `JWT_EXPIRACION` (por defecto `8h`) y `CORS_ORIGIN` (por defecto `http://localhost:5173`); las de vigencias se agregan con su módulo. Las pruebas usan el perfil `test` (`src/test/resources/application-test.yaml`), con su propio `JWT_SECRET`. Variables:
 
 | Variable | Ejemplo |
 |---|---|
@@ -203,10 +203,13 @@ Nunca se escriben secretos en `application.yaml`, en el código ni en los logs. 
 - [x] Proyecto Spring Boot generado (Gradle Kotlin, Java 27) con sus dependencias.
 - [x] Proyecto React + Vite + TypeScript generado.
 - [x] Esquema completo en `V1__esquema.sql` (14 tablas), con las entidades y repositorios de todos los módulos.
-- [x] Módulo `usuarios`: Services, Controllers y DTO, con `GlobalExceptionHandler` y `SecurityConfig` mínimo (`PasswordEncoder` y `@EnableMethodSecurity`). Falta publicar `AccionAuditada` (cuando exista `auditoria`).
-- [x] Módulo `auth`: `POST /api/v1/auth/login` entrega el JWT; `SecurityConfig` completo (sin sesión, Resource Server, `rol` → `ROLE_*`, CORS). Falta auditar el login (cuando exista `auditoria`).
-- [ ] **Siguiente:** módulo `auditoria`, para registrar las acciones de `usuarios` y `auth`.
-- [ ] Módulos `historia`, `prescripciones`, `dispensacion`, y migraciones `V2` (trigger) y `V3` (datos iniciales).
+- [x] Módulo `usuarios`: Services, Controllers y DTO, con `GlobalExceptionHandler` y `SecurityConfig` mínimo (`PasswordEncoder` y `@EnableMethodSecurity`).
+- [x] Módulo `auth`: `POST /api/v1/auth/login` entrega el JWT; `SecurityConfig` completo (sin sesión, Resource Server, `rol` → `ROLE_*`, CORS).
+- [x] Módulo `auditoria`: `AuditoriaListener` guarda cada `AccionAuditada`; `GET /api/v1/auditoria` (solo admin) con filtros `usuarioId`, `accion`, `desde` y `hasta`. Acciones registradas: `LOGIN`, `LOGIN_FALLIDO`, `CREAR_USUARIO`, `ACTUALIZAR_USUARIO`, `ACTIVAR_USUARIO` y `DESACTIVAR_USUARIO`.
+- [x] Módulo `historia`: `POST` y `GET /api/v1/pacientes/{id}/entradas` (médico) y `GET /api/v1/me/entradas` (paciente), la más reciente primero. Migración `V2` con el trigger de inmutabilidad. Las correcciones apuntan a una entrada del mismo paciente. Publica `CREAR_ENTRADA` en la auditoría (solo ids).
+- [x] Módulo `prescripciones`: `GET /medicamentos?q=` y `POST /prescripciones` (médico), `GET /me/prescripciones` (paciente). Vence a los `PRESCRIPCION_VIGENCIA_DIAS` (30); "vencida" se calcula. Ofrece a `dispensacion` las verificaciones del QR (403/409/410), los datos para farmacia (solo medicamento, dosis y cantidad) y `marcarDispensada` con bloqueo pesimista.
+- [x] Módulo `dispensacion`: `POST /prescripciones/{id}/qr` (paciente) devuelve `{ token, expiraEn }`; en la BD solo queda el hash SHA-256 y generar uno nuevo anula los anteriores. `POST /qr/validar` y `POST /dispensaciones` (farmacia): solo ven medicamento, dosis y cantidad; bloqueo pesimista para dispensar una sola vez. Vigencia del QR: `QR_VIGENCIA_MINUTOS` (15).
+- [ ] **Siguiente:** migración `V3` (datos iniciales).
 - [x] Frontend: Tailwind y React Router instalados; login e inicio (nombre y rol del usuario) con la identidad visual de `../Docs/LogoHealthTrace.jpeg`. Diseño documentado en `DESIGN.md` y `PRODUCT.md`.
 - [ ] Frontend: pantallas por rol.
 

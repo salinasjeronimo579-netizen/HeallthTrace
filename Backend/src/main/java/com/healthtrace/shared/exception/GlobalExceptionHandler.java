@@ -35,6 +35,18 @@ public class GlobalExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, e.getMessage());
     }
 
+    // El recurso existe pero no es de este usuario (ej.: QR de la prescripción de otro paciente)
+    @ExceptionHandler(AccesoDenegadoException.class)
+    public ProblemDetail accesoDenegado(AccesoDenegadoException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, e.getMessage());
+    }
+
+    // Algo que ya venció: QR o prescripción (RN-04)
+    @ExceptionHandler(RecursoVencidoException.class)
+    public ProblemDetail vencido(RecursoVencidoException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.GONE, e.getMessage());
+    }
+
     @ExceptionHandler(DatosInvalidosException.class)
     public ProblemDetail datosInvalidos(DatosInvalidosException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
