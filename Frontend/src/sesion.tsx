@@ -7,21 +7,28 @@ const CLAVE = 'healthtrace.sesion'
 interface Sesion {
   token: string | null
   usuario: Usuario | null
+  expira: Date | null
   iniciarSesion: (email: string, password: string) => Promise<void>
   cerrarSesion: () => void
 }
 
 const SesionContext = createContext<Sesion | null>(null)
 
-// Lee la sesión guardada y la descarta si el JWT ya expiró (claim exp, en segundos)
+// Fecha de vencimiento del JWT (claim exp, en segundos). El payload va en base64url.
+function expiracionDe(token: string): Date {
+  const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))
+  return new Date(payload.exp * 1000)
+}
+
+// Lee la sesión guardada y la descarta si el JWT ya expiró.
+// shortcut: solo se revisa al cargar la página; cuando haya más endpoints, cerrar sesión también ante un 401.
 function leerSesion(): LoginResponse | null {
   try {
     const guardada = JSON.parse(localStorage.getItem(CLAVE) ?? 'null') as LoginResponse | null
     if (!guardada) {
       return null
     }
-    const payload = JSON.parse(atob(guardada.token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))
-    if (payload.exp * 1000 < Date.now()) {
+    if (expiracionDe(guardada.token).getTime() < Date.now()) {
       localStorage.removeItem(CLAVE)
       return null
     }
@@ -51,6 +58,7 @@ export function SesionProvider({ children }: { children: ReactNode }) {
       value={{
         token: sesion?.token ?? null,
         usuario: sesion?.usuario ?? null,
+        expira: sesion ? expiracionDe(sesion.token) : null,
         iniciarSesion,
         cerrarSesion,
       }}
