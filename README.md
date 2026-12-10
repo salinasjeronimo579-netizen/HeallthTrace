@@ -45,7 +45,7 @@ Si el código y la documentación no coinciden, **pregunta** cuál manda antes d
 | Persistencia | PostgreSQL, Spring Data JPA (Hibernate), migraciones Flyway |
 | Seguridad | Spring Security con **OAuth2 Resource Server** (JWT HS256), BCrypt, Bean Validation |
 | Pruebas backend | JUnit 5, Mockito, MockMvc, **Testcontainers** (requiere Docker) |
-| Frontend | React 19, Vite, TypeScript, pnpm, **Tailwind CSS** y **React Router** (decididos, aún sin instalar) |
+| Frontend | React 19, Vite, TypeScript, pnpm, **Tailwind CSS 4** y **React Router**. API con `fetch` nativo; sesión (`token` + `usuario`) en `localStorage`, leída con el hook propio `useContext` de `src/sesion.tsx` |
 | Despliegue (propuesta) | Frontend en Vercel; API como contenedor Docker en Render con PostgreSQL. No definitivo. |
 
 ---
@@ -207,9 +207,9 @@ Nunca se escriben secretos en `application.yaml`, en el código ni en los logs. 
 - [x] Módulo `auth`: `POST /api/v1/auth/login` entrega el JWT; `SecurityConfig` completo (sin sesión, Resource Server, `rol` → `ROLE_*`, CORS). Falta auditar el login (cuando exista `auditoria`).
 - [ ] **Siguiente:** módulo `auditoria`, para registrar las acciones de `usuarios` y `auth`.
 - [ ] Módulos `historia`, `prescripciones`, `dispensacion`, y migraciones `V2` (trigger) y `V3` (datos iniciales).
-- [ ] Frontend: instalar Tailwind y React Router, pantallas por rol.
+- [x] Frontend: Tailwind y React Router instalados; login e inicio (nombre y rol del usuario) con la identidad visual de `../Docs/LogoHealthTrace.jpeg`. Diseño documentado en `DESIGN.md` y `PRODUCT.md`.
+- [ ] Frontend: pantallas por rol.
 
 ### Aún sin definir (preguntar antes de decidir)
 
-- Librerías del frontend para llamar a la API y manejar el estado de sesión.
 - Plataforma de despliegue definitiva.
