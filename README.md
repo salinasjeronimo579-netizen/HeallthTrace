@@ -45,7 +45,7 @@ Si el código y la documentación no coinciden, **pregunta** cuál manda antes d
 | Persistencia | PostgreSQL, Spring Data JPA (Hibernate), migraciones Flyway |
 | Seguridad | Spring Security con **OAuth2 Resource Server** (JWT HS256), BCrypt, Bean Validation |
 | Pruebas backend | JUnit 5, Mockito, MockMvc, **Testcontainers** (requiere Docker) |
-| Frontend | React 19, Vite, TypeScript, pnpm, **Tailwind CSS 4** y **React Router**. API con `fetch` nativo; sesión (`token` + `usuario`) en `localStorage`, leída con el hook propio `useContext` de `src/sesion.tsx` |
+| Frontend | React 19, Vite, TypeScript, pnpm, **Tailwind CSS 4** y **React Router**. **motion** (animaciones) y **react-qr-code**. API con `fetch` nativo, centralizado en `src/api/` (un archivo por módulo del backend; `cliente.ts` es el único que llama a `fetch`); sesión (`token` + `usuario`) en `localStorage`, leída con el hook propio `useContext` de `src/sesion.tsx` |
 | Despliegue (propuesta) | Frontend en Vercel; API como contenedor Docker en Render con PostgreSQL. No definitivo. |
 
 ---
@@ -211,7 +211,7 @@ Nunca se escriben secretos en `application.yaml`, en el código ni en los logs. 
 - [x] Módulo `dispensacion`: `POST /prescripciones/{id}/qr` (paciente) devuelve `{ token, expiraEn }`; en la BD solo queda el hash SHA-256 y generar uno nuevo anula los anteriores. `POST /qr/validar` y `POST /dispensaciones` (farmacia): solo ven medicamento, dosis y cantidad; bloqueo pesimista para dispensar una sola vez. Vigencia del QR: `QR_VIGENCIA_MINUTOS` (15).
 - [ ] **Siguiente:** migración `V3` (datos iniciales).
 - [x] Frontend: Tailwind y React Router instalados; login e inicio (nombre y rol del usuario) con la identidad visual de `../Docs/LogoHealthTrace.jpeg`. Diseño documentado en `DESIGN.md` y `PRODUCT.md`.
-- [ ] Frontend: pantallas por rol.
+- [x] Frontend: pantallas por rol (médico: pacientes, historia y recetas; paciente: historial y recetas con QR; farmacia: validar y entregar; admin: usuarios y auditoría). Rutas en `src/rutas.tsx`, layout en `src/layouts/`, componentes en `src/components/` y `src/components/ui/`.
 
 ### Aún sin definir (preguntar antes de decidir)
 
