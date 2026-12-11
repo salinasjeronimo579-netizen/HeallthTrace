@@ -70,8 +70,10 @@ export function Dispensar() {
               <form
                 onSubmit={(e: FormEvent) => {
                   e.preventDefault()
-                  if (codigo.trim()) {
-                    validar(codigo.trim())
+                  // El paciente ve el código en bloques: se quitan los espacios antes de validar
+                  const token = codigo.replace(/\s/g, '')
+                  if (token) {
+                    validar(token)
                   }
                 }}
                 noValidate
@@ -80,7 +82,7 @@ export function Dispensar() {
                 <CampoTexto
                   id="codigo"
                   etiqueta={hayEscanerNativo ? 'O pega el código' : 'Código del QR'}
-                  ayuda={hayEscanerNativo ? undefined : 'Este navegador no puede leer QR con la cámara. Usa un lector y pega aquí el código.'}
+                  ayuda={hayEscanerNativo ? undefined : 'Este navegador no puede leer QR con la cámara. Escribe el código que el paciente ve arriba de su QR, o usa un lector.'}
                   autoComplete="off"
                   spellCheck={false}
                   value={codigo}
@@ -89,7 +91,7 @@ export function Dispensar() {
                     setError(null)
                   }}
                 />
-                <Boton type="submit" cargando={cargando} disabled={!codigo.trim()}>
+                <Boton type="submit" cargando={cargando} disabled={!codigo.replace(/\s/g, '')}>
                   Validar código
                 </Boton>
               </form>
