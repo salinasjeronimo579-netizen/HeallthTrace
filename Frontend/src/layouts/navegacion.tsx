@@ -8,6 +8,8 @@ export interface Enlace {
   etiqueta: string
   descripcion: string
   icono: ReactNode
+  // La función más usada del rol: en el inicio se muestra como botón relleno
+  principal?: boolean
 }
 
 const INICIO: Enlace = { a: '/', etiqueta: 'Inicio', descripcion: '', icono: <IconoInicio /> }
@@ -18,6 +20,7 @@ export const NAVEGACION: Record<Rol, Enlace[]> = {
     INICIO,
     {
       a: '/usuarios',
+      principal: true,
       etiqueta: 'Usuarios',
       descripcion: 'Crea cuentas, edita datos y activa o desactiva el acceso.',
       icono: <IconoUsuarios />,
@@ -48,6 +51,7 @@ export const NAVEGACION: Record<Rol, Enlace[]> = {
     },
     {
       a: '/recetas',
+      principal: true,
       etiqueta: 'Mis recetas',
       descripcion: 'Tus prescripciones y el QR para retirarlas en la farmacia.',
       icono: <IconoReceta />,

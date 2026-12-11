@@ -6,8 +6,16 @@ const PASOS: { rol: Rol; nombre: string; accion: string }[] = [
   { rol: 'farmacia', nombre: 'Farmacia', accion: 'dispensa' },
 ]
 
-// Recorrido de una prescripción. Con "activo", un trazo cian se dibuja desde Médico
-// hasta el rol del usuario y ese nodo late. Sin "activo", la línea completa se dibuja una vez.
+// Clases literales para que Tailwind las genere
+const COLOR: Record<string, { fondo: string; borde: string }> = {
+  medico: { fondo: 'bg-medico', borde: 'border-medico' },
+  paciente: { fondo: 'bg-paciente', borde: 'border-paciente' },
+  farmacia: { fondo: 'bg-farmacia', borde: 'border-farmacia' },
+}
+
+// Recorrido de una prescripción. Cada paso lleva el color de su rol. Con "activo", el trazo
+// se dibuja tramo a tramo desde Médico hasta el rol del usuario y ese nodo late.
+// "claro" es la versión monocroma para fondos teal (login).
 export function Flujo({ activo, claro = false, grande = false }: { activo?: Rol; claro?: boolean; grande?: boolean }) {
   const indiceActivo = PASOS.findIndex((p) => p.rol === activo)
   const nodo = grande ? 'size-6' : 'size-4'
@@ -22,16 +30,21 @@ export function Flujo({ activo, claro = false, grande = false }: { activo?: Rol;
             indiceActivo < 0 ? 'animate-[extender_1.4s_var(--ease-salida)_0.5s_both]' : ''
           }`}
         />
-        {indiceActivo > 0 && (
+        {PASOS.slice(0, Math.max(indiceActivo, 0)).map((paso, i) => (
           <span
-            className="absolute -top-px left-0 h-[3px] origin-left animate-[extender_1.2s_var(--ease-salida)_0.3s_both] rounded-full bg-cian"
-            style={{ width: `${indiceActivo * 50}%` }}
+            key={paso.rol}
+            className={`absolute -top-px h-[3px] w-1/2 origin-left rounded-full ${claro ? 'bg-cian' : COLOR[paso.rol].fondo}`}
+            style={{
+              left: `${i * 50}%`,
+              animation: `extender 0.7s var(--ease-salida) ${0.3 + i * 0.6}s both`,
+            }}
           />
-        )}
+        ))}
       </span>
       {PASOS.map((paso, i) => {
         const esActivo = i === indiceActivo
-        const recorrido = indiceActivo >= 0 && i < indiceActivo
+        const color = COLOR[paso.rol]
+        const relleno = claro ? (esActivo ? 'border-cian bg-cian' : 'border-white bg-teal') : esActivo ? `${color.borde} ${color.fondo}` : `${color.borde} bg-white`
         return (
           <li
             key={paso.rol}
@@ -40,19 +53,11 @@ export function Flujo({ activo, claro = false, grande = false }: { activo?: Rol;
           >
             <span className={`relative grid ${nodo} place-items-center`}>
               {esActivo && (
-                <span className="absolute inset-0 animate-[latido_1.8s_ease-out_1.4s_infinite] rounded-full bg-cian" />
+                <span
+                  className={`absolute inset-0 animate-[latido_1.8s_ease-out_1.4s_infinite] rounded-full ${claro ? 'bg-cian' : color.fondo}`}
+                />
               )}
-              <span
-                className={`relative ${nodo} rounded-full border-2 ${
-                  esActivo
-                    ? 'border-cian bg-cian'
-                    : recorrido
-                      ? 'border-cian bg-white'
-                      : claro
-                        ? 'border-white bg-teal'
-                        : 'border-teal bg-bruma-clara'
-                }`}
-              />
+              <span className={`relative ${nodo} rounded-full border-2 ${relleno}`} />
             </span>
             <span
               className={`${grande ? 'text-base sm:text-lg' : 'text-sm'} font-bold ${claro ? 'text-white' : 'text-pizarra'}`}

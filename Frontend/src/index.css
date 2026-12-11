@@ -35,7 +35,52 @@
   --color-error: #b42318;
   --color-error-fondo: #fdecea;
 
+  /* Color de cada rol: da jerarquía y ubica al usuario. Todos pasan 4.5:1 con texto blanco */
+  --color-medico: #0d7377;
+  --color-medico-fondo: #e6f4f4;
+  --color-medico-claro: #9fd3d0;
+  --color-paciente: #0369a1;
+  --color-paciente-fondo: #e3f1fa;
+  --color-paciente-claro: #8fd3f7;
+  --color-farmacia: #b45309;
+  --color-farmacia-fondo: #fbf0e1;
+  --color-farmacia-claro: #f6c88f;
+  --color-admin: #0f172a;
+  --color-admin-fondo: #eaeef2;
+  --color-admin-claro: #b8c2cf;
+
   --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* "rol" toma el color del usuario con sesión (data-rol en AppLayout); sin sesión es el teal */
+@theme inline {
+  --color-rol: var(--rol);
+  --color-rol-fondo: var(--rol-fondo);
+  --color-rol-claro: var(--rol-claro);
+}
+
+:root {
+  --rol: var(--color-medico);
+  --rol-fondo: var(--color-medico-fondo);
+  --rol-claro: var(--color-medico-claro);
+}
+
+[data-rol='paciente'] {
+  --rol: var(--color-paciente);
+  --rol-fondo: var(--color-paciente-fondo);
+  --rol-claro: var(--color-paciente-claro);
+}
+
+[data-rol='farmacia'] {
+  --rol: var(--color-farmacia);
+  --rol-fondo: var(--color-farmacia-fondo);
+  --rol-claro: var(--color-farmacia-claro);
+}
+
+[data-rol='admin'] {
+  --rol: var(--color-admin);
+  --rol-fondo: var(--color-admin-fondo);
+  --rol-claro: var(--color-admin-claro);
 }
 
 @layer base {

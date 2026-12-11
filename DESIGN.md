@@ -137,8 +137,17 @@ Paleta clínica fría de la identidad (Docs/LogoHealthTrace.jpeg): un teal profu
 ### Estado
 - **Error** (error) sobre **Error Fondo** (error-fondo): mensaje de error con borde al 25% del rojo; los campos inválidos llevan el borde al 60% y la etiqueta en rojo.
 
+### Rol
+Cada rol tiene un color que lo ubica en toda la sesión (`data-rol` en el layout; utilidades `bg-rol`, `text-rol`, `bg-rol-fondo`, `bg-rol-claro`). Todos pasan 4.5:1 con texto blanco.
+- **Médico:** `#0d7377` (teal), fondo `#e6f4f4`, claro `#9fd3d0`.
+- **Paciente:** `#0369a1` (azul), fondo `#e3f1fa`, claro `#8fd3f7`.
+- **Farmacia:** `#b45309` (ámbar oscuro), fondo `#fbf0e1`, claro `#f6c88f`.
+- **Admin:** `#0f172a` (pizarra), fondo `#eaeef2`, claro `#b8c2cf`.
+
+Se usa en la franja del inicio, los botones de función, el chip del rol, el trazo del menú activo y los nodos del Flujo. El foco de los campos sigue siendo cian y el error sigue siendo rojo en todos los roles. Nunca rojo ni amarillo puro como color de rol: se confunden con error y advertencia.
+
 ### Named Rules
-**The Cian Es Movimiento Rule.** El cian marca foco, progreso y la posición actual; nunca rellena una acción ni un fondo. Si algo es cian, el usuario lo está tocando o el sistema está trabajando.
+**The Cian Es Movimiento Rule.** El cian marca foco y progreso; nunca rellena una acción ni un fondo. La posición actual (menú activo, nodo del Flujo) usa el color del rol. Si algo es cian, el usuario lo está tocando o el sistema está trabajando.
 
 **The Una Acción Teal Rule.** Cada pantalla tiene como mucho un botón relleno en teal; el resto de acciones son fantasma (Pizarra Suave, hover Bruma).
 
@@ -212,8 +221,11 @@ Esquinas suaves y consistentes: 12px (`rounded-xl`) para campos, botones y alert
 ### Navigation
 - **Cabecera:** blanca, 64px, borde inferior `linea`; logo horizontal a la izquierda (símbolo 32px + wordmark 800 con "Trace" en cian), acción fantasma "Cerrar sesión" a la derecha.
 
+### Inicio
+Franja `bg-rol-fondo` (radio 24px) con el chip del rol, el saludo en 800 y el Flujo grande; el símbolo se dibuja detrás en el color del rol al 13% (8% en móvil, abajo a la derecha). Debajo, un botón grande por función: la principal rellena en el color del rol, las demás blancas con hover `rol-fondo`. Cada botón termina en un trazo que se llena hasta su punto al pasar el cursor y una flecha en círculo; al presionar se hunde a 0.98.
+
 ### Flujo (signature)
-Línea horizontal de tres nodos (Médico → Paciente → Farmacia) con nombre en 700 y acción en Pizarra Suave. Sin rol activo, la línea completa se dibuja una vez. Con rol activo, un tramo cian de 3px se dibuja desde Médico hasta el rol; los nodos recorridos son anillos cian con centro blanco, el activo es cian sólido y late (`latido`, 1.8s, infinito); los pendientes son anillos teal. Variante clara para fondo teal (línea blanca al 45%, nodos teal con anillo blanco) y variante grande (nodos de 24px).
+Línea horizontal de tres nodos (Médico → Paciente → Farmacia) con nombre en 700 y acción en Pizarra Suave. Cada nodo lleva el color de su rol: anillo con centro blanco, o sólido y latiendo (`latido`, 1.8s, infinito) si es el rol del usuario. Sin rol activo, la línea completa se dibuja una vez. Con rol activo, el trazo de 3px se dibuja tramo a tramo desde Médico hasta el rol, cada tramo en el color del rol del que sale. Variante clara para fondo teal (línea blanca al 45%, nodos teal con anillo blanco) y variante grande (nodos de 24px).
 
 ### Símbolo animado (signature)
 El símbolo se dibuja trazo a trazo al cargar (`trazar`, 1.4s, `--ease-salida`, escalonado 0.15s) y sus cuatro puntos aparecen al final (`aparecer-punto`, 0.5s, a 1.1s). Sobre teal los trazos pasan a blanco y cian-claro.

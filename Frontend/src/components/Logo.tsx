@@ -3,15 +3,18 @@
 export function Simbolo({
   animado = false,
   claro = false,
+  heredado = false,
   className = '',
 }: {
   animado?: boolean
   claro?: boolean
+  // Un solo color, el que llegue por className (p. ej. el del rol)
+  heredado?: boolean
   className?: string
 }) {
   // En fondo teal los trazos pasan a blanco y cian claro para no perderse
-  const primario = claro ? 'text-white' : 'text-teal'
-  const secundario = claro ? 'text-cian-claro' : 'text-cian'
+  const primario = heredado ? '' : claro ? 'text-white' : 'text-teal'
+  const secundario = heredado ? '' : claro ? 'text-cian-claro' : 'text-cian'
   return (
     <svg
       viewBox="0 0 720 720"

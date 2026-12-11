@@ -20,7 +20,7 @@ export function AppLayout() {
   const enlaces = NAVEGACION[usuario.rol]
 
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh" data-rol={usuario.rol}>
       <header className="sticky top-0 z-20 border-b border-linea bg-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-6">
           <Link to="/" aria-label="Ir al inicio" className="rounded-lg">
@@ -30,7 +30,7 @@ export function AppLayout() {
           <div className="ml-auto flex items-center gap-3">
             <div className="hidden text-right leading-tight sm:block">
               <p className="text-sm font-bold">{usuario.nombre}</p>
-              <p className="text-xs text-pizarra-suave">{ROLES[usuario.rol].nombre}</p>
+              <p className="text-xs font-semibold text-rol">{ROLES[usuario.rol].nombre}</p>
             </div>
             <Boton variante="fantasma" tamano="chico" onClick={cerrarSesion} icono={<IconoSalir className="size-[18px]" />}>
               <span className="hidden sm:inline">Cerrar sesión</span>
@@ -58,7 +58,7 @@ export function AppLayout() {
   )
 }
 
-// El enlace activo lleva debajo un trazo cian con punto que se desliza entre secciones
+// El enlace activo lleva debajo un trazo del color del rol, con punto, que se desliza entre secciones
 function Navegacion({ enlaces, className }: { enlaces: typeof NAVEGACION.admin; className: string }) {
   return (
     <nav aria-label="Secciones" className={`${className} gap-1`}>
@@ -69,7 +69,7 @@ function Navegacion({ enlaces, className }: { enlaces: typeof NAVEGACION.admin; 
           end={enlace.a === '/'}
           className={({ isActive }) =>
             `relative flex h-12 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors duration-150 ${
-              isActive ? 'text-teal' : 'text-pizarra-suave hover:text-pizarra'
+              isActive ? 'text-rol' : 'text-pizarra-suave hover:text-pizarra'
             }`
           }
         >
@@ -81,9 +81,9 @@ function Navegacion({ enlaces, className }: { enlaces: typeof NAVEGACION.admin; 
                 <motion.span
                   layoutId={`trazo-${className}`}
                   transition={{ type: 'spring', stiffness: 500, damping: 40 }}
-                  className="absolute right-3 -bottom-px left-3 h-0.5 rounded-full bg-cian"
+                  className="absolute right-3 -bottom-px left-3 h-0.5 rounded-full bg-rol"
                 >
-                  <span className="absolute -top-[3px] -right-1 size-2 rounded-full bg-cian" />
+                  <span className="absolute -top-[3px] -right-1 size-2 rounded-full bg-rol" />
                 </motion.span>
               )}
             </>
