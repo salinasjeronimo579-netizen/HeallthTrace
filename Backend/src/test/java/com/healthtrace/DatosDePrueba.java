@@ -33,7 +33,8 @@ public class DatosDePrueba {
 
     public Integer tipoDocumento(String codigo) {
         return jdbc.queryForObject(
-                "INSERT INTO tipos_documento (codigo, nombre) VALUES (?, 'Documento') RETURNING id",
+                "INSERT INTO tipos_documento (codigo, nombre) VALUES (?, 'Documento') "
+                        + "ON CONFLICT (codigo) DO UPDATE SET nombre = tipos_documento.nombre RETURNING id", // CC ya viene de V3
                 Integer.class,
                 codigo);
     }

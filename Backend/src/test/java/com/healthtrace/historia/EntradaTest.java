@@ -64,7 +64,7 @@ class EntradaTest {
     @BeforeEach
     void crearUsuarios() {
         Integer cedula = jdbc.queryForObject(
-                "INSERT INTO tipos_documento (codigo, nombre) VALUES ('CC', 'Cédula') RETURNING id",
+                "INSERT INTO tipos_documento (codigo, nombre) VALUES ('CC', 'Cédula') ON CONFLICT (codigo) DO UPDATE SET nombre = EXCLUDED.nombre RETURNING id",
                 Integer.class);
         medicoId = usuarioService.crear(new CrearUsuarioRequest(
                 "Dra. Laura", "medico@correo.com", "clave1234", RolUsuario.medico,

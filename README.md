@@ -209,7 +209,16 @@ Nunca se escriben secretos en `application.yaml`, en el código ni en los logs. 
 - [x] Módulo `historia`: `POST` y `GET /api/v1/pacientes/{id}/entradas` (médico) y `GET /api/v1/me/entradas` (paciente), la más reciente primero. Migración `V2` con el trigger de inmutabilidad. Las correcciones apuntan a una entrada del mismo paciente. Publica `CREAR_ENTRADA` en la auditoría (solo ids).
 - [x] Módulo `prescripciones`: `GET /medicamentos?q=` y `POST /prescripciones` (médico), `GET /me/prescripciones` (paciente). Vence a los `PRESCRIPCION_VIGENCIA_DIAS` (30); "vencida" se calcula. Ofrece a `dispensacion` las verificaciones del QR (403/409/410), los datos para farmacia (solo medicamento, dosis y cantidad) y `marcarDispensada` con bloqueo pesimista.
 - [x] Módulo `dispensacion`: `POST /prescripciones/{id}/qr` (paciente) devuelve `{ token, expiraEn }`; en la BD solo queda el hash SHA-256 y generar uno nuevo anula los anteriores. `POST /qr/validar` y `POST /dispensaciones` (farmacia): solo ven medicamento, dosis y cantidad; bloqueo pesimista para dispensar una sola vez. Vigencia del QR: `QR_VIGENCIA_MINUTOS` (15).
-- [ ] **Siguiente:** migración `V3` (datos iniciales).
+- [x] Migración `V3` (datos iniciales, página 07): tipos de documento, especialidades, 10 medicamentos, "Farmacia Central" y 8 usuarios. No duplica datos que ya existan.
+
+  | Rol | Correos | Contraseña |
+  | --- | --- | --- |
+  | admin | admin@healthtrace.com | Admin1234 |
+  | medico | medico@ y medico2@healthtrace.com | Medico1234 |
+  | paciente | paciente@, paciente2@ y paciente3@healthtrace.com | Paciente1234 |
+  | farmacia | farmacia@ y farmacia2@healthtrace.com | Farmacia1234 |
+
+  Son solo para desarrollo y pruebas.
 - [x] Frontend: Tailwind y React Router instalados; login e inicio (nombre y rol del usuario) con la identidad visual de `../Docs/LogoHealthTrace.jpeg`. Diseño documentado en `DESIGN.md` y `PRODUCT.md`.
 - [x] Frontend: pantallas por rol (médico: pacientes, historia y recetas; paciente: historial y recetas con QR; farmacia: validar y entregar; admin: usuarios y auditoría). Rutas en `src/rutas.tsx`, layout en `src/layouts/`, componentes en `src/components/` y `src/components/ui/`.
 

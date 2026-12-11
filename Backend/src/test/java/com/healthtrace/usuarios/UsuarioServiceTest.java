@@ -42,7 +42,7 @@ class UsuarioServiceTest {
     @BeforeEach
     void crearTipoDocumento() {
         cedula = jdbc.queryForObject(
-                "INSERT INTO tipos_documento (codigo, nombre) VALUES ('CC', 'Cédula') RETURNING id", Integer.class);
+                "INSERT INTO tipos_documento (codigo, nombre) VALUES ('CC', 'Cédula') ON CONFLICT (codigo) DO UPDATE SET nombre = EXCLUDED.nombre RETURNING id", Integer.class);
     }
 
     CrearUsuarioRequest paciente(String email, String documento) {
@@ -59,7 +59,7 @@ class UsuarioServiceTest {
         assertEquals("ana@correo.com", creado.email());
         String hash = usuarioRepository.findById(creado.id()).orElseThrow().getPasswordHash();
         assertTrue(hash.startsWith("$2"), "debe ser un hash bcrypt");
-        assertEquals(1, pacienteService.buscar("ana").size());
+        assertEquals(1, pacienteService.buscar("123").size());
     }
 
     @Test
