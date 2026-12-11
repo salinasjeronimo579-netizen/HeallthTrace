@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'motion/react'
 import { useState, type FormEvent } from 'react'
 
 import { mensajeDeError } from '../../api/cliente'
@@ -28,15 +29,23 @@ export function FormEntrada({
   const [faltan, setFaltan] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [guardando, setGuardando] = useState(false)
+  // RN-01: la entrada no se edita ni se borra, así que se confirma antes de guardar
+  const [confirmando, setConfirmando] = useState(false)
 
-  const cambiar = (campo: keyof typeof VACIO) => (e: { target: { value: string } }) =>
+  const cambiar = (campo: keyof typeof VACIO) => (e: { target: { value: string } }) => {
     setDatos((d) => ({ ...d, [campo]: e.target.value }))
+    setConfirmando(false)
+  }
   const vacio = (campo: keyof typeof VACIO) => (faltan && !datos[campo].trim() ? 'Este campo es obligatorio.' : undefined)
 
   async function enviar(e: FormEvent) {
     e.preventDefault()
     if (!datos.motivo.trim() || !datos.diagnostico.trim() || !datos.tratamiento.trim()) {
       setFaltan(true)
+      return
+    }
+    if (!confirmando) {
+      setConfirmando(true)
       return
     }
     setGuardando(true)
@@ -50,6 +59,7 @@ export function FormEntrada({
       })
       setDatos(VACIO)
       setFaltan(false)
+      setConfirmando(false)
       onRegistrada(entrada)
     } catch (err) {
       setError(mensajeDeError(err))
@@ -92,9 +102,38 @@ export function FormEntrada({
         </div>
       )}
 
-      <Boton type="submit" cargando={guardando} className="mt-6 w-full">
-        {corrige ? 'Registrar corrección' : 'Registrar entrada'}
-      </Boton>
+      <AnimatePresence mode="wait" initial={false}>
+        {confirmando ? (
+          <motion.div
+            key="confirmar"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-6 rounded-xl bg-bruma px-4 py-4"
+            role="alert"
+          >
+            <p className="font-bold">Esta entrada no se podrá editar ni eliminar</p>
+            <p className="mt-1 text-sm text-pizarra-suave">
+              Si luego encuentras un error, tendrás que registrar una corrección enlazada a ella.
+            </p>
+            <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+              <Boton type="submit" cargando={guardando} autoFocus className="flex-1">
+                Sí, registrar
+              </Boton>
+              <Boton variante="fantasma" onClick={() => setConfirmando(false)} disabled={guardando}>
+                Revisar de nuevo
+              </Boton>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div key="registrar" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-6">
+            <Boton type="submit" className="w-full">
+              {corrige ? 'Registrar corrección' : 'Registrar entrada'}
+            </Boton>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </form>
   )
 }
