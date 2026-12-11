@@ -1,100 +1,80 @@
-import type { Rol } from '../api'
+import { motion } from 'motion/react'
+import { Link } from 'react-router'
+
 import { Flujo } from '../components/Flujo'
-import { IconoSalir } from '../components/Iconos'
-import { Logo } from '../components/Logo'
+import { IconoFlecha } from '../components/Iconos'
+import { NAVEGACION } from '../layouts/navegacion'
+import { ROLES } from '../roles'
 import { useContext } from '../sesion'
-
-const ROLES: Record<Rol, { nombre: string; descripcion: string }> = {
-  admin: {
-    nombre: 'Administrador',
-    descripcion: 'Gestionas usuarios, farmacias y catálogos. Por privacidad, no ves datos clínicos.',
-  },
-  medico: {
-    nombre: 'Médico',
-    descripcion: 'Registras entradas clínicas y emites las prescripciones de tus pacientes.',
-  },
-  paciente: {
-    nombre: 'Paciente',
-    descripcion: 'Consultas tu historial y generas el QR para retirar tus medicamentos.',
-  },
-  farmacia: {
-    nombre: 'Empleado de farmacia',
-    descripcion: 'Escaneas el QR y registras la entrega, sin ver el historial ni el diagnóstico.',
-  },
-}
-
-const formatoFecha = new Intl.DateTimeFormat('es', { dateStyle: 'medium', timeStyle: 'short' })
+import { formatoFechaHora } from '../utils/fechas'
 
 export function Inicio() {
-  const { usuario, expira, cerrarSesion } = useContext()
+  const { usuario, expira } = useContext()
   if (!usuario) {
     return null
   }
   const rol = ROLES[usuario.rol]
+  const secciones = NAVEGACION[usuario.rol].filter((e) => e.a !== '/')
 
   return (
-    <div className="min-h-dvh">
-      <header className="border-b border-linea bg-white">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-          <Logo animado />
-          <button
-            type="button"
-            onClick={cerrarSesion}
-            className="inline-flex h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-pizarra-suave transition duration-150 hover:bg-bruma hover:text-teal active:scale-95"
-          >
-            <IconoSalir className="size-[18px]" />
-            Cerrar sesión
-          </button>
+    <>
+      <section className="entrar">
+        <h1 className="text-4xl leading-tight font-extrabold tracking-[-0.035em] text-balance sm:text-5xl">
+          Hola, {usuario.nombre}
+        </h1>
+        <p className="mt-4 flex flex-wrap items-center gap-2.5 text-lg text-pizarra-suave">
+          Entraste como
+          <span className="inline-flex items-center gap-2 rounded-full bg-teal px-3.5 py-1 text-base font-bold text-white">
+            <span className="size-2 rounded-full bg-cian-claro" aria-hidden="true" />
+            {rol.nombre}
+          </span>
+        </p>
+        <p className="mt-4 max-w-[60ch] text-pretty text-pizarra-suave">{rol.descripcion}</p>
+      </section>
+
+      <section className="mt-12" aria-label="Qué puedes hacer">
+        <ul className="border-t border-linea">
+          {secciones.map((seccion, i) => (
+            <motion.li
+              key={seccion.a}
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.15 + i * 0.08, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="border-b border-linea"
+            >
+              <Link
+                to={seccion.a}
+                className="group flex items-center gap-5 py-6 transition-colors duration-150 hover:text-teal"
+              >
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-bruma text-teal transition-colors duration-200 group-hover:bg-teal group-hover:text-white [&>svg]:size-6">
+                  {seccion.icono}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xl font-bold tracking-[-0.02em]">{seccion.etiqueta}</span>
+                  <span className="block text-pizarra-suave">{seccion.descripcion}</span>
+                </span>
+                <IconoFlecha className="size-6 shrink-0 text-pizarra-suave transition-transform duration-200 ease-[var(--ease-salida)] group-hover:translate-x-1.5 group-hover:text-teal" />
+              </Link>
+            </motion.li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-14">
+        <h2 className="text-xl font-bold tracking-[-0.02em]">
+          {usuario.rol === 'admin' ? 'El recorrido que supervisas' : 'Tu lugar en el recorrido'}
+        </h2>
+        <p className="mt-1 text-sm text-pizarra-suave">
+          Cada prescripción pasa por estos tres pasos y se dispensa una sola vez.
+        </p>
+        <div className="mt-10 sm:mt-12">
+          <Flujo activo={usuario.rol} grande />
         </div>
-      </header>
+      </section>
 
-      <main className="mx-auto max-w-5xl px-6 py-12 sm:py-16">
-        <section className="entrar">
-          <h1 className="text-4xl leading-tight font-extrabold tracking-[-0.035em] text-balance sm:text-5xl">
-            Hola, {usuario.nombre}
-          </h1>
-          <p className="mt-4 flex flex-wrap items-center gap-2.5 text-lg text-pizarra-suave">
-            Entraste como
-            <span className="inline-flex items-center gap-2 rounded-full bg-teal px-3.5 py-1 text-base font-bold text-white">
-              <span className="size-2 rounded-full bg-cian-claro" aria-hidden="true" />
-              {rol.nombre}
-            </span>
-          </p>
-          <p className="mt-4 max-w-[60ch] text-pretty text-pizarra-suave">{rol.descripcion}</p>
-        </section>
-
-        <section className="mt-14 border-t border-linea pt-10 sm:mt-16">
-          <h2 className="text-xl font-bold tracking-[-0.02em]">
-            {usuario.rol === 'admin' ? 'El recorrido que supervisas' : 'Tu lugar en el recorrido'}
-          </h2>
-          <p className="mt-1 text-sm text-pizarra-suave">
-            Cada prescripción pasa por estos tres pasos y se dispensa una sola vez.
-          </p>
-          <div className="mt-10 sm:mt-12">
-            <Flujo activo={usuario.rol} grande />
-          </div>
-        </section>
-
-        <section className="mt-14">
-          <h2 className="sr-only">Datos de la sesión</h2>
-          <dl className="grid gap-x-10 gap-y-5 rounded-2xl bg-bruma px-6 py-6 sm:grid-cols-3 sm:px-10">
-            <Dato etiqueta="Correo" valor={usuario.email} />
-            <Dato etiqueta="La sesión vence" valor={expira ? formatoFecha.format(expira) : '—'} />
-            <Dato etiqueta="Estado de la cuenta" valor={usuario.activo ? 'Activa' : 'Inactiva'} />
-          </dl>
-        </section>
-      </main>
-    </div>
-  )
-}
-
-function Dato({ etiqueta, valor }: { etiqueta: string; valor: string }) {
-  return (
-    <div className="min-w-0">
-      <dt className="text-sm text-pizarra-suave">{etiqueta}</dt>
-      <dd className="mt-0.5 truncate font-semibold tabular-nums" title={valor}>
-        {valor}
-      </dd>
-    </div>
+      <p className="mt-14 text-sm text-pizarra-suave">
+        Tu sesión vence el <span className="font-semibold text-pizarra tabular-nums">{expira ? formatoFechaHora(expira) : '—'}</span>.
+      </p>
+    </>
   )
 }

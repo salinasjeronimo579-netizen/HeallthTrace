@@ -1,4 +1,4 @@
-import type { Rol } from '../api'
+import type { Rol } from '../api/auth'
 
 const PASOS: { rol: Rol; nombre: string; accion: string }[] = [
   { rol: 'medico', nombre: 'Médico', accion: 'prescribe' },

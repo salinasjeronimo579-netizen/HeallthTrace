@@ -1,8 +1,7 @@
-import { createContext, useContext as useReactContext, useState, type ReactNode } from 'react'
+import { createContext, useContext as useReactContext, useEffect, useState, type ReactNode } from 'react'
 
-import { login as loginApi, type LoginResponse, type Usuario } from './api'
-
-const CLAVE = 'healthtrace.sesion'
+import { login as loginApi, type LoginResponse, type Usuario } from './api/auth'
+import { CLAVE_SESION, EVENTO_SESION_EXPIRADA } from './api/cliente'
 
 interface Sesion {
   token: string | null
@@ -20,21 +19,20 @@ function expiracionDe(token: string): Date {
   return new Date(payload.exp * 1000)
 }
 
-// Lee la sesión guardada y la descarta si el JWT ya expiró.
-// shortcut: solo se revisa al cargar la página; cuando haya más endpoints, cerrar sesión también ante un 401.
+// Lee la sesión guardada y la descarta si el JWT ya expiró
 function leerSesion(): LoginResponse | null {
   try {
-    const guardada = JSON.parse(localStorage.getItem(CLAVE) ?? 'null') as LoginResponse | null
+    const guardada = JSON.parse(localStorage.getItem(CLAVE_SESION) ?? 'null') as LoginResponse | null
     if (!guardada) {
       return null
     }
     if (expiracionDe(guardada.token).getTime() < Date.now()) {
-      localStorage.removeItem(CLAVE)
+      localStorage.removeItem(CLAVE_SESION)
       return null
     }
     return guardada
   } catch {
-    localStorage.removeItem(CLAVE)
+    localStorage.removeItem(CLAVE_SESION)
     return null
   }
 }
@@ -44,14 +42,20 @@ export function SesionProvider({ children }: { children: ReactNode }) {
 
   async function iniciarSesion(email: string, password: string) {
     const respuesta = await loginApi(email, password)
-    localStorage.setItem(CLAVE, JSON.stringify(respuesta))
+    localStorage.setItem(CLAVE_SESION, JSON.stringify(respuesta))
     setSesion(respuesta)
   }
 
   function cerrarSesion() {
-    localStorage.removeItem(CLAVE)
+    localStorage.removeItem(CLAVE_SESION)
     setSesion(null)
   }
+
+  // Si el backend rechaza el token (vencido o inválido), se cierra la sesión
+  useEffect(() => {
+    window.addEventListener(EVENTO_SESION_EXPIRADA, cerrarSesion)
+    return () => window.removeEventListener(EVENTO_SESION_EXPIRADA, cerrarSesion)
+  }, [])
 
   return (
     <SesionContext.Provider
