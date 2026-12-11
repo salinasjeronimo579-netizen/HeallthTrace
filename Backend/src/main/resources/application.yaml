@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: Backend
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate # Flyway crea el esquema; Hibernate solo comprueba que las entidades coincidan con las tablas
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiracion: ${JWT_EXPIRACION:8h}
+
+cors:
+  origin: ${CORS_ORIGIN:http://localhost:5173}
+
+# RN-04
+vigencia:
+  prescripcion-dias: ${PRESCRIPCION_VIGENCIA_DIAS:30}
+  qr-minutos: ${QR_VIGENCIA_MINUTOS:15}

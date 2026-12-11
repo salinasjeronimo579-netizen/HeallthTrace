@@ -1,0 +1,13 @@
+node_modules
+.env
+*.log
+
+# Editores
+.vscode/
+.idea/
+
+# Archivos comprimidos (ej.: el zip de Spring Initializr)
+*.zip
+
+# Worktrees de Claude Code
+.claude/worktrees/
